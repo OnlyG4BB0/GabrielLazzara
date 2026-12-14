@@ -24,6 +24,10 @@ JavaScript · React · Python · PHP · Tailwind CSS · MySQL · REST APIs · Gi
 
 - **[Video 3D Studio](https://github.com/OnlyG4BB0/video-3d-studio)** — free Claude Code skill that renders 3D videos from a description (Remotion, three.js)
 
+## Side projects
+
+- **[GTA San Andreas Ultimate Edition](https://onlyg4bb0.github.io/gta-san-andreas-ultimate-edition/)** — free, unofficial Windows launcher that sets up 66 optimised mods (C#, WPF, C++)
+
 ## Contact
 
 - Portfolio contact form: [GabrielLazzara/#contact](https://onlyg4bb0.github.io/GabrielLazzara/#contact)

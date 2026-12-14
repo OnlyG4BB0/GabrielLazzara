@@ -31,3 +31,6 @@ JavaScript, React, TypeScript, Python, PHP, Three.js, Tailwind CSS, Schema.org, 
 
 ## Open-source work
 - Video 3D Studio, a free Claude Code skill for rendered 3D videos: https://github.com/OnlyG4BB0/video-3d-studio
+
+## Side projects
+- GTA San Andreas Ultimate Edition, a free unofficial Windows launcher with 66 optimised mods: https://onlyg4bb0.github.io/gta-san-andreas-ultimate-edition/
