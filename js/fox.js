@@ -901,13 +901,15 @@ export class Fox {
         this.stages.filter((s) => s.hasAttribute('data-fox-drag')).forEach((s) => {
             let last = null;
             s.addEventListener('pointerdown', (e) => {
+                if (e.button || e.ctrlKey || !e.isPrimary) return;
                 last = [e.clientX, e.clientY];
                 this.spin.held = true;
                 s.setPointerCapture(e.pointerId);
                 s.classList.add('is-held');
             });
             s.addEventListener('pointermove', (e) => {
-                if (!last) return;
+                if (!last || !e.isPrimary) return;
+                if (!e.buttons) { drop(); return; } // the release went to a menu or to another window
                 const k = 2.6 / Math.max(this.renderer.w || 1, 200);
                 this.spin.vy = (e.clientX - last[0]) * k * 60;
                 this.spin.vp = (e.clientY - last[1]) * k * 60;

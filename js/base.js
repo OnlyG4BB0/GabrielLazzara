@@ -169,7 +169,16 @@ export function consent() {
 
     const saved = readChoice();
     if (saved && saved.analytics) countVisits();
-    if (!saved) setTimeout(() => { if (!readChoice()) show(); }, 1200);
+    if (saved) return;
+    // First the page, then the question: it would cover the opening, and nothing is counted before a yes
+    const ask = () => setTimeout(() => { if (!readChoice()) show(); }, 900);
+    const begun = () => {
+        if ($('.hero') && scrollY < innerHeight * 0.3) return;
+        removeEventListener('scroll', begun);
+        ask();
+    };
+    addEventListener('scroll', begun, { passive: true });
+    begun();
 }
 
 export { glass };

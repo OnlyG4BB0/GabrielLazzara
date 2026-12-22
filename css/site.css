@@ -1029,7 +1029,7 @@ html:not(.js) .fold-flat,
 /* ---------- 11. About ---------- */
 .about { padding-block: clamp(4rem, 9vw, 8rem); overflow: clip; }
 .about .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; }
-.about-stage { position: relative; aspect-ratio: 1 / 1.02; max-height: 86svh; width: 100%; touch-action: pan-y; cursor: grab; }
+.about-stage { position: relative; aspect-ratio: 1 / 1.02; max-height: 86svh; width: 100%; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
 .about-stage.is-held { cursor: grabbing; }
 .about-stage .fox-flat { inset: 14%; width: 72%; height: 72%; }
 .about-hint { position: absolute; left: 50%; bottom: 2%; translate: -50% 0; padding: 0.6rem 1.1rem; border-radius: 99px; font-size: 0.875rem; font-weight: 600; white-space: nowrap; pointer-events: none; transition: opacity 0.4s; }
