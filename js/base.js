@@ -178,7 +178,7 @@ export function consent() {
         ask();
     };
     addEventListener('scroll', begun, { passive: true });
-    begun();
+    requestAnimationFrame(begun); // asking for the position now would lay the page out one time more
 }
 
 export { glass };

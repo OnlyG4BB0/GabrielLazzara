@@ -160,19 +160,25 @@ $('.about-stage').addEventListener('pointerup', (e) => e.currentTarget.classList
 const stack = $('.stack');
 const sheets = $$('.sheet', stack);
 const naturalTop = (sheet) => sheet.previousElementSibling.getBoundingClientRect().top;
+let heights = '';
 const measure = new ResizeObserver(() => {
-    sheets.forEach((s) => s.style.setProperty('--h', `${s.offsetHeight}px`));
+    const now = sheets.map((s) => s.offsetHeight);
+    if (now.join() === heights) return;
+    heights = now.join();
+    sheets.forEach((s, i) => s.style.setProperty('--h', `${now[i]}px`));
     scrolled();
 });
 sheets.forEach((s) => measure.observe(s));
 
+const covered = sheets.map(() => '');
 onScroll.push((vh) => {
+    const tops = sheets.map((sheet) => sheet.getBoundingClientRect().top);
     sheets.forEach((sheet, i) => {
-        const next = sheets[i + 1];
-        if (!next) return;
-        const top = next.getBoundingClientRect().top;
-        const cover = clamp((vh - top) / vh);
-        sheet.style.setProperty('--cover', (cover * 0.6).toFixed(3));
+        if (i === sheets.length - 1) return;
+        const cover = (clamp((vh - tops[i + 1]) / vh) * 0.6).toFixed(3);
+        if (cover === covered[i]) return;
+        covered[i] = cover;
+        sheet.style.setProperty('--cover', cover);
     });
 });
 

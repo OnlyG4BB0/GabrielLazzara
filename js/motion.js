@@ -193,9 +193,9 @@ function creases(el, delay) {
     const lines = $('#hero .hero-creases').cloneNode(true);
     el.prepend(lines);
     play(lines, [
-        { clipPath: 'circle(0% at 47% 40%)', opacity: 0.8, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
-        { clipPath: 'circle(95% at 47% 40%)', opacity: 0.6, offset: 0.5 },
-        { clipPath: 'circle(95% at 47% 40%)', opacity: 0 },
+        { transform: 'scale(0.04)', opacity: 0.8, easing: 'cubic-bezier(0.25, 0, 0.1, 1)' },
+        { transform: 'none', opacity: 0.6, offset: 0.5 },
+        { transform: 'none', opacity: 0 },
     ], { delay, duration: 2200, easing: 'linear' }).finished.catch(() => {}).then(() => lines.remove());
 }
 
@@ -304,16 +304,14 @@ function pearls(scene) {
         const p = make('span', { className: 'pearl', ariaHidden: 'true' });
         p.style.cssText = `left:${x}%;top:${y}%;--d:${d}rem;--near:${near};--c:${['#8f1734', '#f29db8', '#fff1ea'][tone]};--t:${(4.5 + (i * 1.7) % 4).toFixed(1)}s;--from:${(-i * 0.8).toFixed(1)}s`;
         p.append(make('i', {}));
-        p.classList.add('wait');
-        scene.append(p);
         return p;
     });
+    scene.append(...all);
     return (delay) => {
         const s = scene.getBoundingClientRect();
         const c = cup.getBoundingClientRect();
         const mouth = [c.left - s.left + c.width / 2, c.top - s.top + c.height * 0.36];
         all.forEach((p, i) => {
-            p.classList.remove('wait');
             const from = `translate(${(mouth[0] - p.offsetLeft).toFixed()}px, ${(mouth[1] - p.offsetTop).toFixed()}px) scale(0)`;
             play(p, [{ transform: from, opacity: 0 }, { opacity: 1, offset: 0.15 }, { transform: 'scale(1.25)', offset: 0.7 }, { transform: 'none', opacity: 1 }], { delay: delay + 350 + ((i * 7) % 12) * 55, duration: 1500 });
         });
@@ -349,7 +347,8 @@ const PARTS = [
 
 const way = new WeakMap();
 const waiting = new Set();
-const arrive = new IntersectionObserver((entries) => {
+let arrive = null;
+const onArrival = (entries) => {
     // Those that come into view together follow one another, top to bottom
     entries.filter((e) => e.isIntersecting && waiting.has(e.target))
         .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
@@ -359,10 +358,9 @@ const arrive = new IntersectionObserver((entries) => {
             e.target.classList.remove('wait');
             way.get(e.target)(e.target, Math.min(i, 9) * 80);
         });
-}, { rootMargin: `0px 0px ${-Math.min(90, Math.round(innerHeight * 0.09))}px 0px` }); // never more: below the last lines there is nothing to scroll
+};
 
 function wait(el, how) {
-    if (el.getBoundingClientRect().top < innerHeight) return; // already in front of you
     way.set(el, how);
     waiting.add(el);
     el.classList.add('wait');
@@ -378,18 +376,34 @@ function showAll() {
 let burst = null;
 function arrivals() {
     if (calm()) { showAll(); return; }
-    PARTS.forEach(([how, which]) => $$(which).forEach((el) => { if (!way.has(el)) wait(el, how); }));
-    if (waiting.has($('.reel-main'))) $('.reel-glow').classList.add('wait');
+    // All the reading first, then all the writing: one by one, every step would lay the page out again
+    const below = (el) => el.getBoundingClientRect().top >= innerHeight; // the rest is already in front of you
     const scene = $('.ta-scene');
+    const cup = $('.ta-media', scene);
+    // The line they cross is at most 90 px high: below the last lines of the page there is nothing to scroll
+    arrive ||= new IntersectionObserver(onArrival, { rootMargin: `0px 0px ${-Math.min(90, Math.round(innerHeight * 0.09))}px 0px` });
+    const later = PARTS.flatMap(([how, which]) => $$(which).filter((el) => !way.has(el) && below(el)).map((el) => [el, how]));
+    const cupLater = below(cup);
+    const glow = $('.reel-glow');
+    // A handful at a time, from the top: a phone keeps answering meanwhile
+    later.sort(([a], [b]) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    const next = () => {
+        if (calm()) return;
+        const some = later.splice(0, 24);
+        const tops = some.map(([el]) => below(el));
+        some.forEach(([el, how], i) => { if (tops[i]) wait(el, how); });
+        if (some.some(([el]) => el.matches('.reel-main')) && waiting.has($('.reel-main'))) glow.classList.add('wait');
+        if (later.length) requestAnimationFrame(() => setTimeout(next));
+    };
+    next();
     if (!burst) {
-        const jump = pearls(scene);
+        const jump = (delay) => pearls(scene)(delay); // they are made when they are needed
         burst = true;
-        const cup = $('.ta-media', scene);
-        wait(cup, (el, delay) => {
+        if (cupLater) wait(cup, (el, delay) => {
             play(el, [{ opacity: 0, transform: 'translateY(8%) scale(0.84)' }, shown, { opacity: 1, transform: 'none' }], { delay, duration: 1400 });
             jump(delay);
         });
-        if (!waiting.has(cup)) jump(0);
+        else jump(0);
         const opened = new IntersectionObserver((entries) => entries.forEach((e) => {
             if (!e.isIntersecting) return;
             opened.unobserve(e.target);
@@ -491,7 +505,8 @@ function noWaiting(e) {
 }
 
 export function mountMotion() {
-    arrivals();
+    // The first screen has its own opening: the rest can be prepared once it has been shown
+    requestAnimationFrame(() => setTimeout(arrivals, 80));
     document.addEventListener('focusin', noWaiting);
     hand();
     onMotion(arrivals);

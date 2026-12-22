@@ -117,8 +117,9 @@ function buildMesh() {
 
 /** The same facets with their corners somewhere else: `at(key)` tells where. */
 function reshape(facets, at) {
+    const where = Object.fromEntries(Object.keys(POINTS).map((k) => [k, at(k)]));
     facets.forEach((f) => {
-        f.v = f.keys.map(at);
+        f.v = f.keys.map((k) => where[k]);
         const n = cross(sub(f.v[1], f.v[0]), sub(f.v[2], f.v[0]));
         if (Math.hypot(...n) > 1e-9) f.n = norm(n);
     });
@@ -557,17 +558,31 @@ class Renderer {
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     }
 
+    /** Three corners a facet, sixteen numbers a corner: position, facet, which corner, the three bevels. */
     mesh() {
-        const bary = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
-        return new Float32Array(this.facets.flatMap((f, i) => f.v.flatMap((p, k) => [...p, i, ...bary[k], ...f.bevel[0], ...f.bevel[1], ...f.bevel[2]])));
+        const out = this.corners ||= new Float32Array(this.facets.length * 48);
+        this.facets.forEach((f, i) => f.v.forEach((p, k) => {
+            const at = (i * 3 + k) * 16;
+            out.set(p, at);
+            out[at + 3] = i;
+            out[at + 4 + k] = 1;
+            f.bevel.forEach((n, e) => out.set(n, at + 7 + e * 3));
+        }));
+        return out;
     }
 
     /** Tells the ray tracer where the facets are. */
     solid() {
         const { gl, facets, pFox } = this;
+        const v = this.places ||= new Float32Array(facets.length * 9);
+        const n = this.normals ||= new Float32Array(facets.length * 3);
+        facets.forEach((f, i) => {
+            f.v.forEach((p, k) => v.set(p, i * 9 + k * 3));
+            n.set(f.n, i * 3);
+        });
         gl.useProgram(pFox.program);
-        gl.uniform3fv(pFox.u.uV, new Float32Array(facets.flatMap((f) => f.v.flat())));
-        gl.uniform3fv(pFox.u.uN, new Float32Array(facets.flatMap((f) => f.n)));
+        gl.uniform3fv(pFox.u.uV, v);
+        gl.uniform3fv(pFox.u.uN, n);
     }
 
     /** `at(key)` gives the position of every corner of the fox. */
