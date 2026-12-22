@@ -3,6 +3,7 @@
    ========================================================================== */
 import { $, $$, calm, consent, glass, onMotion, root, setMotion, theme, track } from './base.js';
 import { pageUrl, prefetch, switchTo } from './lang-rewrite.js';
+import { growFrom, mountMotion, scribble, sendOff, settle } from './motion.js';
 
 const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const readStrings = () => JSON.parse($('#ui-strings').textContent);
@@ -44,6 +45,7 @@ let speaking = false;
 async function speak(lang, push = true) {
     if (speaking) return;
     speaking = true;
+    settle(); // no title may be in pieces while its words change
     const done = await switchTo(lang, {
         animate: !calm(),
         push,
@@ -185,6 +187,14 @@ onScroll.push((vh) => {
         const room = Math.max(0, img.offsetHeight - img.parentElement.clientHeight);
         img.style.transform = `translateY(${(-p * room).toFixed(1)}px)`;
     });
+});
+
+// A long street: the picture of San Andreas drifts behind its sheet
+const street = $('.gta-back');
+onScroll.push((vh) => {
+    const { top, height } = street.getBoundingClientRect();
+    if (top > vh || top < -height || calm()) return;
+    street.style.setProperty('--far', clamp((vh - top) / (vh + height)).toFixed(3));
 });
 
 // Keyboard: the sheet of the focused control comes fully into view, never half covered by the next
@@ -356,6 +366,9 @@ const shots = $$('[data-shot]', reel);
 const strip = $('.reel-strip', reel);
 const lightbox = $('#lightbox');
 let shot = 0;
+const wall = Object.assign(new Image(), { className: 'reel-glow', alt: '', loading: 'lazy' });
+wall.setAttribute('aria-hidden', 'true');
+main.before(wall);
 
 /** Brings a frame fully into its strip, with a glimpse of the next one. The page itself does not move. */
 function reveal(link) {
@@ -383,6 +396,7 @@ function pickShot(index, animate = true) {
     }
     shots.forEach((s, i) => (i === shot ? s.setAttribute('aria-current', 'true') : s.removeAttribute('aria-current')));
     if (animate) reveal(link);
+    wall.src = $('img', link).src;
     caption.textContent = text;
     caption.dataset.i18n = $('img', link).dataset.i18nAlt;
     if (lightbox.open) $('img', lightbox).src = link.href;
@@ -398,8 +412,10 @@ shots.forEach((link, i) => link.addEventListener('click', (e) => {
 main.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || !lightbox.showModal) return;
     e.preventDefault();
+    const from = main.getBoundingClientRect();
     lightbox.showModal();
     pickShot(shot);
+    growFrom($('img', lightbox), from);
 });
 $('[data-prev]', lightbox).addEventListener('click', () => pickShot(shot - 1));
 $('[data-next]', lightbox).addEventListener('click', () => pickShot(shot + 1));
@@ -492,7 +508,8 @@ function followSteps(vh) {
     const stage = foldCanvas.getBoundingClientRect();
     const beside = stage.right < steps[0].getBoundingClientRect().left + 1;
     // Each fold happens while its step comes into reading position
-    const [from, to] = beside ? [vh * 0.92, vh * 0.42] : [vh * 1.02, stage.bottom + (vh - stage.bottom) * 0.42];
+    const floor = Math.min(stage.bottom, vh * 0.6); // on a phone the steps pass under the stage, which first has to arrive
+    const [from, to] = beside ? [vh * 0.92, vh * 0.42] : [vh * 1.02, floor + (vh - floor) * 0.42];
     let p = 0;
     let now = 0;
     steps.forEach((li, i) => {
@@ -544,6 +561,7 @@ function drawPreview() {
 form.addEventListener('input', () => {
     ['name', 'message', 'consent'].forEach((n) => field(n).setCustomValidity(''));
     drawPreview();
+    scribble(preview);
 });
 
 function valid() {
@@ -571,6 +589,7 @@ form.addEventListener('submit', (e) => {
     const link = Object.assign(document.createElement('a'), { href: url, textContent: ui.retry });
     if (!mail) Object.assign(link, { target: '_blank', rel: 'noopener' });
     link.click();
+    sendOff(preview);
 
     // The text stays in the form, and the link stays available if nothing opened
     const label = $('span', btn);
@@ -634,5 +653,6 @@ addEventListener('site:lang', () => {
 });
 
 motionChanged();
+mountMotion();
 scrolled();
 (window.requestIdleCallback || ((fn) => setTimeout(fn, 2500)))(() => prefetch(otherLang()));

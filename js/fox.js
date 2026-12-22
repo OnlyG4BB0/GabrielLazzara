@@ -105,14 +105,39 @@ function buildMesh() {
     });
     // Edge normals: the polished bevel between two facets, which catches the light as a thin line
     facets.forEach((f) => {
-        f.bevel = [0, 1, 2].map((e) => {
+        f.beside = [0, 1, 2].map((e) => {
             const a = f.keys[e];
             const b = f.keys[(e + 1) % 3];
-            const g = facets.find((x) => x !== f && x.keys.includes(a) && x.keys.includes(b));
-            return g ? norm(add(f.n, g.n)) : f.n;
+            return facets.find((x) => x !== f && x.keys.includes(a) && x.keys.includes(b)) || f;
         });
+        f.bevel = f.beside.map((g) => norm(add(f.n, g.n)));
     });
     return facets;
+}
+
+/** The same facets with their corners somewhere else: `at(key)` tells where. */
+function reshape(facets, at) {
+    facets.forEach((f) => {
+        f.v = f.keys.map(at);
+        const n = cross(sub(f.v[1], f.v[0]), sub(f.v[2], f.v[0]));
+        if (Math.hypot(...n) > 1e-9) f.n = norm(n);
+    });
+    facets.forEach((f) => { f.bevel = f.beside.map((g) => norm(add(f.n, g.n))); });
+}
+
+// The crystal grows from the chin up, and the ears come last (0 to 1 of the opening)
+const ORDER = {
+    chin: 0, nose: 0.03, muzzleL: 0.05, muzzleR: 0.07, throat: 0.06, bridge: 0.13, crown: 0.14, browL: 0.2, browR: 0.24,
+    cheekL: 0.27, cheekR: 0.33, napeL: 0.42, napeR: 0.48, earL: 0.46, earR: 0.56,
+};
+const overshoot = (t) => { const u = clamp(t, 0, 1) - 1; return 1 + 2.5 * u * u * u + 1.5 * u * u; };
+
+/** An ear turns about its base, the line between cheek and brow. */
+function flick(tip, cheek, brow, angle) {
+    const axis = norm(sub(brow, cheek));
+    const arm = sub(tip, cheek);
+    const [c, s] = [Math.cos(angle), Math.sin(angle)];
+    return add(cheek, add(add(mul(arm, c), mul(cross(axis, arm), s)), mul(axis, dot(axis, arm) * (1 - c))));
 }
 
 /* ---------- Caustics: exact light transport through planar facets ---------- */
@@ -510,13 +535,11 @@ class Renderer {
         gl.enableVertexAttribArray(this.pBeam.a('c'));
         gl.vertexAttribPointer(this.pBeam.a('c'), 4, gl.FLOAT, false, 24, 8);
 
-        const mesh = [];
-        const bary = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
-        facets.forEach((f, i) => f.v.forEach((p, k) => mesh.push(...p, i, ...bary[k], ...f.bevel[0], ...f.bevel[1], ...f.bevel[2])));
         this.foxVao = gl.createVertexArray();
+        this.foxBuffer = gl.createBuffer();
         gl.bindVertexArray(this.foxVao);
-        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh), gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.foxBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, this.mesh(), gl.DYNAMIC_DRAW);
         [['aPos', 3, 0], ['aTri', 1, 12], ['aBary', 3, 16], ['aB0', 3, 28], ['aB1', 3, 40], ['aB2', 3, 52]].forEach(([name, size, offset]) => {
             const loc = this.pFox.a(name);
             if (loc < 0) return;
@@ -526,13 +549,34 @@ class Renderer {
         gl.bindVertexArray(null);
 
         gl.useProgram(this.pFox.program);
-        gl.uniform3fv(this.pFox.u.uV, new Float32Array(facets.flatMap((f) => f.v.flat())));
-        gl.uniform3fv(this.pFox.u.uN, new Float32Array(facets.flatMap((f) => f.n)));
         gl.uniform3fv(this.pFox.u.uT, new Float32Array(facets.flatMap((f) => f.tint)));
+        this.solid();
 
         this.pageTex = this.texture(gl.LINEAR);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 128, 128, 255]));
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    }
+
+    mesh() {
+        const bary = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+        return new Float32Array(this.facets.flatMap((f, i) => f.v.flatMap((p, k) => [...p, i, ...bary[k], ...f.bevel[0], ...f.bevel[1], ...f.bevel[2]])));
+    }
+
+    /** Tells the ray tracer where the facets are. */
+    solid() {
+        const { gl, facets, pFox } = this;
+        gl.useProgram(pFox.program);
+        gl.uniform3fv(pFox.u.uV, new Float32Array(facets.flatMap((f) => f.v.flat())));
+        gl.uniform3fv(pFox.u.uN, new Float32Array(facets.flatMap((f) => f.n)));
+    }
+
+    /** `at(key)` gives the position of every corner of the fox. */
+    shape(at) {
+        const { gl } = this;
+        reshape(this.facets, at);
+        this.solid();
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.foxBuffer);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.mesh());
     }
 
     texture(filter) {
@@ -635,9 +679,9 @@ class Renderer {
         gl.uniform1i(this.pLight.u.uLight, 0);
         gl.uniform1f(this.pLight.u.uInvGain, 1 / this.gain);
         gl.uniform1f(this.pLight.u.uShadow, theme.shadow * pose.dim);
-        gl.uniform1f(this.pLight.u.uCaustic, theme.caustic);
+        gl.uniform1f(this.pLight.u.uCaustic, theme.caustic * (1 + pose.flash));
         gl.uniform1f(this.pLight.u.uFade, pose.fade);
-        gl.uniform1f(this.pLight.u.uPeak, theme.peak * pose.dim);
+        gl.uniform1f(this.pLight.u.uPeak, theme.peak * pose.dim * (1 + pose.flash * 0.6));
         gl.uniform1f(this.pLight.u.uSpectrum, theme.spectrum);
         gl.uniform3fv(this.pLight.u.uTint, theme.tint);
         gl.uniform3fv(this.pLight.u.uShadowTint, theme.shadowTint);
@@ -772,6 +816,13 @@ const CREASES = {
     },
 };
 
+/** Where an element lies in the stage, even while it is still unfolding into its place. */
+function placeIn(stage, el) {
+    let [x, y] = [-stage.offsetLeft, -stage.offsetTop];
+    for (let e = el; e && e !== stage.offsetParent; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+    return { x, y, height: el.offsetHeight };
+}
+
 /** Paints the stage's own content into the texture the glass refracts: red is ink, green and blue the lean of the paper. */
 function paintPage(stage, canvas, scale) {
     const box = stage.getBoundingClientRect();
@@ -795,14 +846,14 @@ function paintPage(stage, canvas, scale) {
     const scope = stage.closest('[data-fox-scope]') || stage;
     scope.querySelectorAll('[data-fox-ink]').forEach((el) => {
         const css = getComputedStyle(el);
-        const r = el.getBoundingClientRect();
+        const r = placeIn(stage, el);
         const text = css.textTransform === 'uppercase' ? el.textContent.trim().toUpperCase() : el.textContent.trim();
         ctx.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
         ctx.textBaseline = 'alphabetic';
         const m = ctx.measureText(text);
         ctx.fillStyle = 'rgb(255,128,128)';
-        const x = r.left - box.left;
-        const y = r.top - box.top + (r.height + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+        const { x } = r;
+        const y = r.y + (r.height + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
         const gap = parseFloat(css.letterSpacing) || 0;
         if ('letterSpacing' in ctx) {
             ctx.letterSpacing = `${gap}px`;
@@ -869,6 +920,10 @@ export class Fox {
         if (coarse) this.quality.bands = this.quality.bands.map((b, i) => ({ shift: b.shift, rgb: [[1, 0.08, 0.05], [0.05, 0.84, 0.2], [0.05, 0.12, 0.9]][i] }));
         this.time = Math.random() * 40;
         this.born = 0;
+        this.met = new Set();
+        this.ears = [{ x: 0, v: 0 }, { x: 0, v: 0 }];
+        this.nextFlick = 0;
+        this.moulded = false;
         this.springs = { x: new Spring(0, 26), y: new Spring(0, 26), lx: new Spring(0, 14), ly: new Spring(0, 14), sx: new Spring(0, 30), sy: new Spring(0, 30) };
         this.pointer = { x: 0, y: 0, seen: -1e9 };
         this.spin = { yaw: 0, pitch: 0, vy: 0, vp: 0, held: false };
@@ -951,6 +1006,8 @@ export class Fox {
         if (this.stage === stage) return;
         this.stage = stage;
         this.place = null;
+        if (!this.met.has(stage)) this.born = 0; // it takes shape again the first time you meet it in a new place
+        this.met.add(stage);
         stage.appendChild(this.canvas);
         this.layout();
     }
@@ -962,7 +1019,7 @@ export class Fox {
         if (!w || !h) return;
         this.renderer.resize(w, h, this.dpr);
         const ink = (this.stage.closest('[data-fox-scope]') || this.stage).querySelector('[data-fox-ink]');
-        const inkTop = ink ? ink.getBoundingClientRect().top - this.stage.getBoundingClientRect().top : h / 2;
+        const inkTop = ink ? placeIn(this.stage, ink).y : h / 2;
         const from = this.place;
         const to = PLACES[this.stage.dataset.fox](w, h, inkTop);
         // Words of another length move its place: it glides there
@@ -1037,6 +1094,44 @@ export class Fox {
         }
     }
 
+    /** The corners of the fox now: growing at the opening, then with ears that listen. */
+    mould(dt, near, speed) {
+        const grown = this.born >= 1;
+        const t = this.time;
+        if (dt > 1e-5 && grown) {
+            if (t > this.nextFlick) {
+                const ear = this.ears[Math.random() < 0.5 ? 0 : 1];
+                if (this.nextFlick) ear.v += 13;
+                this.nextFlick = t + 2.5 + Math.random() * 5;
+            }
+            // Pricked up when the pointer comes near, laid back by the wind of a fast scroll
+            const back = Math.min(0.8, Math.abs(speed) / 3200);
+            this.ears.forEach((ear) => {
+                ear.v += ((back - near * 0.2 - ear.x) * 130 - ear.v * 11) * dt;
+                ear.x += ear.v * dt;
+            });
+        }
+        const still = grown && this.ears.every((ear) => Math.abs(ear.x) < 0.002 && Math.abs(ear.v) < 0.02);
+        if (still && !this.moulded) return;
+        this.moulded = !still;
+        const seed = (k) => [POINTS[k][0] * 0.05, -0.12 + POINTS[k][1] * 0.05, POINTS[k][2] * 0.05];
+        const corner = (k) => {
+            if (grown) return POINTS[k];
+            const g = overshoot((this.born - ORDER[k]) / 0.44);
+            const from = seed(k);
+            return POINTS[k].map((v, i) => mix(from[i], v, this.born <= ORDER[k] ? 0 : g));
+        };
+        this.renderer.shape((k) => {
+            let p = corner(k);
+            if (grown && !still && /^(ear|nape)/.test(k)) {
+                const side = k.at(-1);
+                const lay = this.ears[side === 'L' ? 0 : 1].x * (side === 'L' ? -1 : 1) * (k.startsWith('ear') ? 0.85 : 0.2);
+                p = flick(p, POINTS[`cheek${side}`], POINTS[`brow${side}`], lay);
+            }
+            return [p[0], p[1], p[2] + 0.02];
+        });
+    }
+
     render(dt) {
         const { place, glide: g, springs: s, renderer: r, spin } = this;
         const left = this.running ? Math.exp(-dt * 5) : 0;
@@ -1044,8 +1139,8 @@ export class Fox {
         const p = { ...place, x: place.x + g.x, y: place.y + g.y, s: place.s + g.s };
         const box = this.stage.getBoundingClientRect();
         this.time += dt;
-        this.born = Math.min(1, this.born + dt / 1.9);
-        const intro = reducedMotion.matches || this.paused ? 1 : easeOut(this.born);
+        this.born = reducedMotion.matches || this.paused ? 1 : Math.min(1, this.born + dt / 1.9);
+        const intro = easeOut(this.born);
         const t = this.time;
 
         // The lamp: the pointer while it moves, a slow arc of its own otherwise
@@ -1071,15 +1166,23 @@ export class Fox {
             spin.vp += (-spin.pitch * 7 - spin.vp * 3.2) * dt;
         }
 
-        const yaw = p.yaw + leanX * 0.42 + Math.sin(t * 0.53) * 0.12 + Math.sin(t * 0.31 + 2) * 0.06 - (1 - intro) * 1.5 + away * 0.5 + spin.yaw;
+        const yaw = p.yaw + leanX * 0.42 + Math.sin(t * 0.53) * 0.12 + Math.sin(t * 0.31 + 2) * 0.06 - (1 - intro) * 3.4 + away * 0.5 + spin.yaw;
         const pitch = p.pitch + leanY * 0.26 + Math.sin(t * 0.43 + 1) * 0.075 + (1 - intro) * 0.35 + away * 0.25 + spin.pitch;
         const roll = p.roll + Math.sin(t * 0.37 + 4) * 0.045;
-        const size = p.s * mix(0.8, 1, intro);
+        const size = p.s * mix(0.9, 1, intro);
         const c = [
             p.x + leanX * r.w * 0.012 + Math.sin(t * 0.29) * size * 0.045,
             p.y + Math.sin(t * 0.61) * size * 0.075 + Math.sin(t * 0.23 + 2) * size * 0.03 + away * r.h * 0.12 - (1 - intro) * r.h * 0.1,
             p.z + Math.sin(t * 0.61 + 0.7) * size * 0.09 + (1 - intro) * 160,
         ];
+
+        const speed = dt > 1e-5 && this.lastTop !== undefined ? (this.lastTop - box.top) / dt : 0;
+        this.lastTop = box.top;
+        this.wind = mix(this.wind || 0, speed, Math.min(1, dt * 14));
+        const close = idle ? 0 : clamp(1.6 - Math.hypot(this.pointer.x - box.left - c[0], this.pointer.y - box.top - c[1]) / size, 0, 1);
+        this.mould(dt, close, this.wind);
+        // The moment it is whole, the light goes through it: a flash of colours over the name
+        const flash = this.born < 1 ? Math.pow(Math.sin(clamp((this.born - 0.34) / 0.66, 0, 1) * Math.PI), 2) * 1.7 : 0;
 
         // Light: a parallel beam from the lamp, never so low that the pattern leaves the page
         const reach = Math.max(r.w, 900) * 0.62;
@@ -1091,7 +1194,7 @@ export class Fox {
 
         r.draw({
             m: rotation(yaw, pitch, roll), c, s: size, light: norm([dx, dy, -1]), lamp: [lx, ly],
-            alpha: Math.min(1, intro * 1.6), fade: intro * intro, bands: this.quality.bands, edge: p.edge || [0.02, 0.1], dim: p.dim || 1,
+            alpha: clamp(this.born * 9, 0, 1), fade: smooth(0.12, 0.62, this.born), flash, bands: this.quality.bands, edge: p.edge || [0.02, 0.1], dim: p.dim || 1,
         }, this.theme);
     }
 }
