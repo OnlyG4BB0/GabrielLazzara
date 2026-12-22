@@ -1,12 +1,12 @@
 {
-  "name": "Gabriel Lazzara — Web Developer Portfolio",
-  "short_name": "Gabriel.dev",
-  "description": "Gabriel Lazzara — web developer e sviluppatore full-stack a Palermo. Siti web, landing page, web app, SEO.",
+  "name": "Gabriel Lazzara, web developer a Palermo",
+  "short_name": "Gabriel",
+  "description": "Siti, landing page e web app per attività e professionisti. Lavori da provare, giochi 3D e film nel browser.",
   "start_url": "https://onlyg4bb0.github.io/GabrielLazzara/",
   "id": "https://onlyg4bb0.github.io/GabrielLazzara/",
   "display": "standalone",
-  "background_color": "#08060f",
-  "theme_color": "#08060f",
+  "background_color": "#0f0a1e",
+  "theme_color": "#0f0a1e",
   "lang": "it",
   "icons": [
     {

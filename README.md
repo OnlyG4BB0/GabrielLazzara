@@ -1,49 +1,55 @@
-# Gabriel Lazzara — Web Developer & Full-Stack Developer · Palermo
+# Gabriel Lazzara, web developer in Palermo
 
-**Portfolio live:** [https://onlyg4bb0.github.io/GabrielLazzara/](https://onlyg4bb0.github.io/GabrielLazzara/)
+**Live:** [onlyg4bb0.github.io/GabrielLazzara](https://onlyg4bb0.github.io/GabrielLazzara/) in Italian, [/en/](https://onlyg4bb0.github.io/GabrielLazzara/en/) in English.
 
-Gabriel Lazzara is a **web developer** and **full-stack developer** based in **Palermo, Sicily, Italy**. I build business websites, landing pages, and web applications with technical SEO, multilingual setup (IT/EN), Schema.org structured data, and deployment on GitHub Pages or VPS.
+I design and build websites, landing pages and web apps for businesses and professionals. For fun, 3D games that run in the browser. I am based in Palermo, Sicily, and I work remotely across Italy.
 
-## Services
+## Client work
 
-- Business websites & landing pages
-- Full-stack web applications (JavaScript, React, Python, PHP)
-- Technical SEO, hreflang, sitemap, structured data
-- Multilingual sites and performance optimization
-- Client projects and open-source side work
+- **[Rent Boat Mondello](https://rentboatmondello.it)**: dinghy rental and boat trips. Prices, three excursions with their own pages, request form and WhatsApp with the message already written, weather, map, structured data. PHP and Tailwind on Oracle Cloud.
 
-## Stack
+## Projects you can try in the browser
 
-JavaScript · React · Python · PHP · Tailwind CSS · MySQL · REST APIs · GitHub Pages · Oracle Cloud VPS
+- **[TeaAmo Palermo](https://onlyg4bb0.github.io/teaamo-palermo/)**: a redesign project, not client work, for a bubble tea and smash burger place, with a menu of 3D models you can turn and take apart. React, TypeScript, Three.js.
+- **[BLOCKSTRIKE](https://onlyg4bb0.github.io/blockstrike/)**: first-person shooter made of blocks, with bots, online matches and a map editor. TypeScript, Three.js.
+- **[Only Ball](https://onlyg4bb0.github.io/onlyball/)**: a ball, a thousand metres to climb, six modes, online rooms for four. Three.js, Cannon.js, WebRTC.
+- **[Liquid Cube](https://onlyg4bb0.github.io/LiquidCube/)**, **[ColorBlast](https://onlyg4bb0.github.io/ColorBlast/)**, **[Weatherflow](https://onlyg4bb0.github.io/WeatherFlow/)**.
 
-## Featured client work
+## Open source and tools
 
-- **Rent Boat Mondello** — boat rental website (PHP, SEO, multilingual)
-
-## Open-source work
-
-- **[Video 3D Studio](https://github.com/OnlyG4BB0/video-3d-studio)** — free Claude Code skill that renders 3D videos from a description (Remotion, three.js)
-
-## Side projects
-
-- **[GTA San Andreas Ultimate Edition](https://onlyg4bb0.github.io/gta-san-andreas-ultimate-edition/)** — free, unofficial Windows launcher that sets up 66 optimised mods (C#, WPF, C++)
+- **[Video 3D Studio](https://github.com/OnlyG4BB0/video-3d-studio)**: free Claude Code skill that renders 3D films from a description. Remotion, Three.js.
+- **[GTA San Andreas Ultimate Edition](https://onlyg4bb0.github.io/gta-san-andreas-ultimate-edition/)**: free, unofficial Windows launcher that sets up 66 mods. C#, WPF, C++.
+- **[Liquid Taskbar](https://github.com/OnlyG4BB0/liquid-taskbar)**, **[ReceiptVault](https://github.com/OnlyG4BB0/ReceiptVault)**, **[Luxury Sofà](https://github.com/OnlyG4BB0/Luxury-Sof-)** (demo shop).
 
 ## Contact
 
-- Portfolio contact form: [GabrielLazzara/#contact](https://onlyg4bb0.github.io/GabrielLazzara/#contact)
-- Email: gabrielelazzara67@gmail.com
-- GitHub: [@OnlyG4BB0](https://github.com/OnlyG4BB0)
-- Instagram: [@gabriel_lazzara_](https://www.instagram.com/gabriel_lazzara_/)
-- YouTube: [@ONLY_G4BB0](https://www.youtube.com/@ONLY_G4BB0)
+[Contact form](https://onlyg4bb0.github.io/GabrielLazzara/en/#contact) · gabrielelazzara67@gmail.com · [GitHub](https://github.com/OnlyG4BB0) · [Instagram](https://www.instagram.com/gabriel_lazzara_/) · [YouTube](https://www.youtube.com/@ONLY_G4BB0)
 
-## Keywords (for discoverability)
+---
 
-Gabriel Lazzara, web developer, developer Palermo, sviluppatore web Palermo, full stack developer Sicily, freelance web developer Italy, portfolio developer, siti web Palermo.
+## How this site is made
 
-## Editing content (IT / EN)
+Plain HTML, CSS and JavaScript modules: no framework, no bundler, no request to third parties until the visitor accepts statistics.
 
-Texts live in `js/i18n.js`; page structure in `index.html`. After changing either, rebuild the two static language pages (Italian at `/`, English at `/en/`) with their meta tags and JSON-LD:
+- The glass fox is ray traced in WebGL 2 by `js/fox.js`: refraction, dispersion, shadow and caustics are computed from the logo's own facets.
+- The folding sheet in "How I work" is `js/fold.js`; the glass of the bar and buttons is `js/glass.js`.
+- Everything works without JavaScript, without WebGL and with reduced motion, with simpler drawings.
+
+| Where | What |
+| --- | --- |
+| `index.html` | Structure and Italian page |
+| `content/strings.json` | Every text, in Italian and English |
+| `content/legal/` | Privacy, cookie and legal pages. Tax code, VAT number and PEC are in `note-legali.it.html` and `note-legali.en.html` |
+| `css/site.css`, `js/site.js` | Styles and behaviour |
+| `assets/work/` | Real footage and screenshots of the projects |
+| `scripts/build.py` | Builds everything else |
+
+After any change to texts, styles or scripts, rebuild (Python 3, no packages needed):
 
 ```bash
-python scripts/build-i18n.py
+python scripts/build.py
 ```
+
+It writes the Italian and English pages, the legal pages, `404.html`, the structured data and `sitemap.xml`, and refreshes the version of every CSS and JS file. GitHub Pages publishes the `main` branch as it is.
+
+The typeface is [Mona Sans](https://github.com/github/mona-sans), under the SIL Open Font License (`assets/fonts/OFL.txt`).

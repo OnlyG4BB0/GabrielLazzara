@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Shared by every page: storage, theme, motion preference, cookie choice, glass
+   ========================================================================== */
+import { glass } from './glass.js';
+
+export const root = document.documentElement;
+export const $ = (selector, scope = document) => scope.querySelector(selector);
+export const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+
+/** localStorage that never throws (private windows, blocked storage). */
+export const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch { /* the choice lasts for this page only */ } },
+};
+
+/* ---------- Motion: the system setting, or the switch in the footer ---------- */
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+export const calm = () => reduced.matches || root.dataset.motion === 'off';
+export const onMotion = (fn) => {
+    reduced.addEventListener('change', fn);
+    addEventListener('site:motion', fn);
+};
+export function setMotion(on) {
+    if (on) delete root.dataset.motion;
+    else root.dataset.motion = 'off';
+    store.set('portfolio_motion', on ? 'on' : 'off');
+    dispatchEvent(new Event('site:motion'));
+}
+
+/* ---------- Theme: the new one spreads from the button, like a turned page ---------- */
+const barColour = () => {
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.content = root.dataset.theme === 'light' ? '#efeaf8' : '#0f0a1e';
+};
+
+export function theme(onChange = () => {}) {
+    barColour();
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-theme-toggle]');
+        if (!btn) return;
+        const apply = () => {
+            root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+            store.set('portfolio_theme', root.dataset.theme);
+            barColour();
+            onChange();
+        };
+        if (!document.startViewTransition || calm()) {
+            apply();
+            return;
+        }
+        const r = btn.getBoundingClientRect();
+        const x = r.left + r.width / 2;
+        const y = r.top + r.height / 2;
+        const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        document.startViewTransition(apply).ready.then(() => {
+            root.animate(
+                { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+                { duration: 700, easing: 'cubic-bezier(.65, 0, .35, 1)', pseudoElement: '::view-transition-new(root)' },
+            );
+        }).catch(() => {});
+    });
+}
+
+/* ---------- Cookie choice (GDPR): statistics load only after a yes ---------- */
+const CONSENT = 'portfolio_consent_v1';
+
+const readChoice = () => {
+    try {
+        const saved = JSON.parse(store.get(CONSENT));
+        const fresh = saved && saved.version === 1 && Date.now() - saved.ts < 365 * 864e5;
+        return fresh ? saved : null; // asked again after twelve months
+    } catch {
+        return null;
+    }
+};
+
+/** Counts an action, as long as the yes still stands. */
+export function track(event, props) {
+    if (typeof window.plausible !== 'function' || !readChoice()?.analytics) return;
+    window.plausible(event, props ? { props } : undefined);
+}
+
+function countVisits() {
+    if ($('#plausible-script')) return;
+    const script = document.createElement('script');
+    script.id = 'plausible-script';
+    script.defer = true;
+    script.dataset.domain = 'onlyg4bb0.github.io';
+    script.src = 'https://plausible.io/js/script.js';
+    document.head.append(script);
+}
+
+export function consent() {
+    const box = $('#consent');
+    if (!box) return;
+    let opener = null;
+    let closing = 0;
+    const show = () => {
+        clearTimeout(closing);
+        box.hidden = false;
+        void box.offsetWidth;
+        box.classList.remove('is-off');
+        makeRoom();
+    };
+    const hide = () => {
+        box.classList.add('is-off');
+        closing = setTimeout(() => { box.hidden = true; }, calm() ? 0 : 350);
+        if (opener) opener.focus({ preventScroll: true });
+        opener = null;
+    };
+    const choose = (analytics) => {
+        store.set(CONSENT, JSON.stringify({ version: 1, necessary: true, analytics, ts: Date.now() }));
+        if (!analytics && $('#plausible-script')) {
+            // A script that is already running cannot be unloaded: keep it quiet and start again without it
+            ['visibilitychange', 'blur'].forEach((type) => addEventListener(type, (e) => e.stopImmediatePropagation(), true));
+            dispatchEvent(new Event('site:restart'));
+            location.reload();
+            return;
+        }
+        if (analytics) countVisits();
+        hide();
+    };
+    $('[data-consent="yes"]', box).addEventListener('click', () => choose(true));
+    $('[data-consent="no"]', box).addEventListener('click', () => choose(false));
+    box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && readChoice()) hide(); });
+    // It steps aside while it would cover the control in use from the keyboard
+    const makeRoom = () => {
+        const el = document.activeElement;
+        if (box.hidden || !el) return;
+        const a = box.getBoundingClientRect();
+        const b = el.getBoundingClientRect();
+        const covered = !box.contains(el) && el.matches(':focus-visible') && b.width > 0
+            && b.bottom > a.top && b.top < a.bottom && b.right > a.left && b.left < a.right;
+        box.classList.toggle('is-aside', covered);
+    };
+    document.addEventListener('focusin', () => requestAnimationFrame(makeRoom));
+    document.addEventListener('focusout', () => requestAnimationFrame(makeRoom));
+    addEventListener('scroll', makeRoom, { passive: true });
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-open-consent]');
+        if (!btn) return;
+        opener = btn;
+        show();
+        $('button', box).focus({ preventScroll: true });
+    });
+
+    const saved = readChoice();
+    if (saved && saved.analytics) countVisits();
+    if (!saved) setTimeout(show, 1200);
+}
+
+export { glass };

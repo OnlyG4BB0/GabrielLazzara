@@ -1,0 +1,248 @@
+{
+  "_note": "Ogni testo del sito in italiano e in inglese. Dopo una modifica: python scripts/build.py",
+
+  "skip_main": { "it": "Vai al contenuto principale", "en": "Skip to main content" },
+  "lang_switch": { "it": "Read this site in English", "en": "Leggi il sito in italiano" },
+  "theme_toggle": { "it": "Cambia tema, chiaro o scuro", "en": "Switch between light and dark theme" },
+  "menu_open": { "it": "Apri il menu", "en": "Open the menu" },
+  "nav_label": { "it": "Navigazione principale", "en": "Main navigation" },
+  "nav_brand": { "it": "Gabriel Lazzara, pagina iniziale", "en": "Gabriel Lazzara, home page" },
+  "nav_work": { "it": "Lavori", "en": "Work" },
+  "nav_services": { "it": "Servizi", "en": "Services" },
+  "nav_process": { "it": "Metodo", "en": "Process" },
+  "nav_about": { "it": "Chi sono", "en": "About" },
+  "nav_faq": { "it": "Domande", "en": "Questions" },
+  "nav_cta": { "it": "Parliamone", "en": "Let’s talk" },
+
+  "hero_role": { "it": "Web developer a Palermo", "en": "Web developer in Palermo, Sicily" },
+  "hero_desc": {
+    "it": "Progetto e costruisco siti, landing page e web app per attività e professionisti. Per passione, anche giochi 3D che si aprono nel browser.",
+    "en": "I design and build websites, landing pages and web apps for businesses and professionals. For fun, 3D games that open right in your browser."
+  },
+  "hero_btn_work": { "it": "Guarda i lavori", "en": "See the work" },
+  "hero_btn_contact": { "it": "Raccontami il tuo", "en": "Tell me about yours" },
+
+  "works_title": { "it": "Lavori da provare", "en": "Work you can try" },
+  "works_lead": {
+    "it": "Niente schermate inventate: quelle che vedi sono riprese dei progetti in funzione. Dove trovi «Prova qui» si aprono dentro questa pagina, senza installare nulla.",
+    "en": "No invented mock-ups: what you see is footage of the projects running. Wherever you see “Try it here”, they open inside this page, with nothing to install."
+  },
+  "play_here": { "it": "Prova qui", "en": "Try it here" },
+  "play_tab": { "it": "Apri in una scheda", "en": "Open in a tab" },
+  "code": { "it": "Codice", "en": "Code" },
+  "video_pause": { "it": "Ferma il video", "en": "Pause the video" },
+  "player_close": { "it": "Chiudi", "en": "Close" },
+  "player_loading": { "it": "Sto aprendo il progetto…", "en": "Opening the project…" },
+
+  "rb_sub": { "it": "Noleggio gommone ed escursioni in barca. Un cliente vero, un sito online.", "en": "Dinghy rental and boat trips near Palermo. A real client, a live website." },
+  "rb_desc": {
+    "it": "Chi arriva qui vuole sapere tre cose: quanto costa, dove si va, come si prenota. Il sito risponde in quest’ordine, e lo fa bene soprattutto dal telefono, in spiaggia.",
+    "en": "People who land here want three answers: how much, where to, how to book. The site gives them in that order, and it works best where it is needed most: on a phone, at the beach."
+  },
+  "rb_list": {
+    "it": "<li>Tariffe del gommone e tre escursioni, ognuna con la sua pagina</li><li>Modulo di richiesta e WhatsApp con il messaggio già scritto</li><li>Meteo della settimana, mappa, domande frequenti, traduzione automatica</li><li>Dati strutturati per Google su noleggio, escursioni e domande</li>",
+    "en": "<li>Dinghy rates and three trips, each with its own page</li><li>A request form, and WhatsApp with the message already written</li><li>Weekly weather, map, common questions, automatic translation</li><li>Structured data for Google on rental, trips and questions</li>"
+  },
+  "rb_tech": { "it": "PHP e Tailwind, su un server Oracle Cloud", "en": "PHP and Tailwind, on an Oracle Cloud server" },
+  "rb_open": { "it": "Apri rentboatmondello.it", "en": "Open rentboatmondello.it" },
+  "rb_alt": { "it": "La pagina iniziale di Rent Boat Mondello: il gommone, il titolo «Vivi il mare con Rent Boat Mondello», tariffe ed escursioni", "en": "The Rent Boat Mondello home page: the dinghy, the headline, rates and trips" },
+  "rb_alt_m": { "it": "Lo stesso sito visto dal telefono", "en": "The same site on a phone" },
+
+  "ta_sub": { "it": "Bubble tea e smash burger a Palermo. Progetto di redesign, non un lavoro per un cliente.", "en": "Bubble tea and smash burgers in Palermo. A redesign project, not client work." },
+  "ta_desc": {
+    "it": "Il menu si guarda girandolo con un dito: ogni bicchiere è un modello 3D da ruotare, scuotere e aprire strato per strato. Attorno, quello che serve sapere prima di ordinare: orari, allergeni, consegna a domicilio.",
+    "en": "You read the menu by spinning it: every drink is a 3D model you can turn, shake and take apart layer by layer. Around it, what you need to know before ordering: opening hours, allergens, delivery."
+  },
+  "ta_tech": { "it": "React, TypeScript e Three.js", "en": "React, TypeScript and Three.js" },
+  "ta_alt": { "it": "Il bicchiere 3D di TeaAmo che ruota con le perle di tapioca in sospensione", "en": "TeaAmo’s 3D cup turning, with tapioca pearls in suspension" },
+  "ta_alt_m": { "it": "La pagina iniziale di TeaAmo sul telefono", "en": "The TeaAmo home page on a phone" },
+
+  "games_title": { "it": "Due giochi che si aprono con un link", "en": "Two games that open with a link" },
+  "bs_desc": {
+    "it": "Sparatutto in prima persona fatto di blocchi. Cinque classi, bot per allenarsi, partite online, un editor di mappe. C’è anche come app per Android.",
+    "en": "A first-person shooter made of blocks. Five classes, bots to train with, online matches, a map editor. There is an Android app too."
+  },
+  "bs_tech": { "it": "TypeScript, Three.js, server multigiocatore", "en": "TypeScript, Three.js, multiplayer server" },
+  "bs_alt": { "it": "Una partita di BLOCKSTRIKE contro i bot, vista in prima persona", "en": "A BLOCKSTRIKE match against bots, in first person" },
+  "ob_desc": {
+    "it": "Una pallina da portare a mille metri d’altezza, saltando tra isole sospese. Sei modalità e stanze online fino a quattro giocatori.",
+    "en": "Take a ball a thousand metres up, jumping between floating islands. Six modes, and online rooms for up to four players."
+  },
+  "ob_tech": { "it": "Three.js, fisica Cannon.js, WebRTC", "en": "Three.js, Cannon.js physics, WebRTC" },
+  "ob_alt": { "it": "La pallina di Only Ball che salta tra le isole sospese", "en": "The Only Ball ball jumping between floating islands" },
+
+  "v3_sub": { "it": "Descrivi un’inquadratura, ottieni un film in 3D.", "en": "Describe a shot, get a 3D film." },
+  "v3_desc": {
+    "it": "Una skill gratuita per Claude Code: scrive la scena come codice e produce il video sul tuo computer. L’ho messa alla prova con quattro film fatti da zero, fino a una gara di 2 minuti e 34. Ogni fotogramma è la media di 64 disegni; anche la musica e il rombo dei motori sono generati dal codice.",
+    "en": "A free skill for Claude Code: it writes the scene as code and renders the video on your computer. I put it to the test with four films made from scratch, up to a race of 2 minutes 34. Every frame is the average of 64 drawings; the music and the engine sounds are generated in code too."
+  },
+  "v3_tech": { "it": "Remotion, Three.js, React. Codice aperto, licenza MIT", "en": "Remotion, Three.js, React. Open source, MIT licence" },
+  "v3_repo": { "it": "Installa da GitHub", "en": "Install from GitHub" },
+  "v3_strip": { "it": "Fotogrammi dai film", "en": "Frames from the films" },
+  "v3_big": { "it": "Ingrandisci il fotogramma", "en": "Enlarge the frame" },
+  "v3_films": { "it": "I film interi, in MP4:", "en": "The full films, as MP4:" },
+  "v3_film_blue": { "it": "L’ora blu", "en": "Blue Hour" },
+  "v3_film_demo": { "it": "Film demo", "en": "Demo film" },
+  "shot_race_corner": { "it": "Flat Out. Sul cordolo al tornante", "en": "Flat Out. On the kerb at the hairpin" },
+  "shot_race_engine": { "it": "Flat Out. Dentro il boxer a sei cilindri", "en": "Flat Out. Inside the flat-six" },
+  "shot_race_night": { "it": "Flat Out. Scie di luce di notte", "en": "Flat Out. Light trails at night" },
+  "shot_sunset": { "it": "L’ora blu. Il tramonto sul parco giochi", "en": "Blue Hour. Sunset over the playground" },
+  "shot_balloon": { "it": "L’ora blu. Il palloncino rosso", "en": "Blue Hour. The red balloon" },
+  "shot_lamps": { "it": "L’ora blu. I lampioni si accendono", "en": "Blue Hour. The street lamps come on" },
+  "shot_desk": { "it": "Night Shift. La scrivania di notte", "en": "Night Shift. The desk at night" },
+  "shot_keyboard": { "it": "Night Shift. La tastiera retroilluminata", "en": "Night Shift. The backlit keyboard" },
+  "shot_books": { "it": "Night Shift. Libri e occhiali", "en": "Night Shift. Books and glasses" },
+  "shot_watch": { "it": "Film demo. Un orologio costruito col codice", "en": "Demo film. A watch built in code" },
+  "shot_planet": { "it": "Film demo. Metallo liquido e 2.200 gocce", "en": "Demo film. Liquid metal and 2,200 droplets" },
+  "shot_gears": { "it": "Film demo. Sette ingranaggi calcolati", "en": "Demo film. Seven calculated gears" },
+  "box_prev": { "it": "Fotogramma precedente", "en": "Previous frame" },
+  "box_next": { "it": "Fotogramma successivo", "en": "Next frame" },
+
+  "gta_sub": { "it": "Un launcher gratuito per Windows. Progetto dei fan, non ufficiale.", "en": "A free launcher for Windows. A fan project, unofficial." },
+  "gta_desc": {
+    "it": "Installa 66 mod già messe a punto sulla tua copia del gioco per PC, con verifica dei file e firma digitale. Launcher e sito parlano cinque lingue.",
+    "en": "It installs 66 mods, already tuned, on your own PC copy of the game, with file verification and a digital signature. Launcher and website speak five languages."
+  },
+  "gta_viz": {
+    "it": "Ogni punto è uno scatto oltre i 33 millisecondi. Li ho contati io, in due partite libere di circa due minuti sullo stesso PC: <strong>142 prima, 5 dopo</strong>. La media sale a 59,6 fotogrammi al secondo.",
+    "en": "Each dot is a stutter longer than 33 milliseconds. I counted them myself, in two free-play sessions of about two minutes on the same PC: <strong>142 before, 5 after</strong>. The average rises to 59.6 frames per second."
+  },
+  "gta_tech": { "it": "C#, WPF, C++ e Python", "en": "C#, WPF, C++ and Python" },
+  "gta_open": { "it": "Visita il sito", "en": "Visit the site" },
+  "gta_dl": { "it": "Scarica", "en": "Download" },
+  "gta_alt": { "it": "GTA San Andreas con le mod installate: una strada assolata tra le palme", "en": "GTA San Andreas with the mods installed: a sunny street lined with palm trees" },
+
+  "more_title": { "it": "E ancora", "en": "And more" },
+  "lc_desc": { "it": "Il cubo di Rubik, in vetro: trascini per girare gli strati, con cronometro e suoni.", "en": "Rubik’s cube, in glass: drag to turn the layers, with a timer and sounds." },
+  "cb_desc": { "it": "Sessanta secondi di riflessi: colpisci i bersagli e tieni viva la combo.", "en": "Sixty seconds of reflexes: hit the targets and keep the combo alive." },
+  "lt_desc": { "it": "La barra delle applicazioni di Windows, in vetro liquido.", "en": "The Windows taskbar, in liquid glass." },
+  "rv_desc": { "it": "Fotografi uno scontrino e l’app legge negozio, data e importo. I dati restano sul telefono.", "en": "Snap a receipt and the app reads shop, date and amount. The data stays on the phone." },
+  "ls_desc": { "it": "Un negozio online dimostrativo: catalogo, carrello, coupon e pannello per i prodotti.", "en": "A demo online shop: catalogue, cart, coupons and a panel to manage products." },
+  "wf_desc": { "it": "Cerchi una città, vedi il meteo di oggi e dei prossimi giorni.", "en": "Search for a city and see the weather for today and the next few days." },
+
+  "services_title": { "it": "Cosa posso fare per te", "en": "What I can do for you" },
+  "services_lead": {
+    "it": "Nessun listino fisso: mi racconti cosa ti serve e ricevi un preventivo su misura, senza impegno.",
+    "en": "No fixed price list: tell me what you need and you get a quote made for you, with no strings attached."
+  },
+  "srv1_title": { "it": "Siti vetrina e landing page", "en": "Websites and landing pages" },
+  "srv1_desc": { "it": "Chi sei, cosa offri, quanto costa, come contattarti. Per attività, professionisti ed eventi. Una landing page può richiedere pochi giorni, un sito completo da una a tre settimane.", "en": "Who you are, what you offer, what it costs, how to reach you. For businesses, professionals and events. A landing page can take a few days, a full site one to three weeks." },
+  "srv1_ex": { "it": "Come <a href=\"#case-study\">Rent Boat Mondello</a>", "en": "Like <a href=\"#case-study\">Rent Boat Mondello</a>" },
+  "srv2_title": { "it": "Web app ed e-commerce", "en": "Web apps and online shops" },
+  "srv2_desc": { "it": "Quando una pagina non basta: prenotazioni, aree riservate, pannelli per aggiornare prodotti e contenuti da solo.", "en": "For when a page is not enough: bookings, customer logins, panels to update products and content on your own." },
+  "srv2_ex": { "it": "Come <a href=\"#more\">Luxury Sofà</a>, o i giochi online qui sopra", "en": "Like <a href=\"#more\">Luxury Sofà</a>, or the online games above" },
+  "srv3_title": { "it": "SEO e siti multilingua", "en": "SEO and multilingual sites" },
+  "srv3_desc": { "it": "Testi, struttura e dati scritti perché Google capisca cosa fai e dove lo fai. In italiano e nelle lingue dei tuoi clienti.", "en": "Copy, structure and data written so that Google understands what you do and where. In Italian and in your customers’ languages." },
+  "srv3_ex": { "it": "Come questa pagina: <a href=\"./en/\" hreflang=\"en\" data-lang-toggle>traducila in inglese</a>", "en": "Like this page: <a href=\"../\" hreflang=\"it\" data-lang-toggle>turn it into Italian</a>" },
+  "srv4_title": { "it": "Messa online e manutenzione", "en": "Going live and upkeep" },
+  "srv4_desc": { "it": "Dominio, server, pubblicazione. E dopo: aggiornamenti e piccole modifiche, con un accordo mensile o quando serve.", "en": "Domain, server, launch. And afterwards: updates and small changes, with a monthly agreement or whenever you need them." },
+  "srv4_ex": { "it": "Server cloud o hosting gratuito, secondo il progetto", "en": "Cloud server or free hosting, depending on the project" },
+  "inc_title": { "it": "In ogni lavoro trovi", "en": "Every job includes" },
+  "inc_list": {
+    "it": "<li>Un preventivo chiaro prima di iniziare</li><li>La versione per telefono curata per prima</li><li>Modulo di contatto e WhatsApp</li><li>Le basi per Google: titoli, descrizioni, dati strutturati, mappa del sito</li><li>La pubblicazione, fatta da me</li>",
+    "en": "<li>A clear quote before starting</li><li>The phone version designed first</li><li>Contact form and WhatsApp</li><li>The basics for Google: titles, descriptions, structured data, sitemap</li><li>The launch, done by me</li>"
+  },
+  "meter_title": { "it": "La velocità si misura. Questa pagina, adesso, sul tuo dispositivo:", "en": "Speed can be measured. This page, right now, on your device:" },
+  "meter_lcp": { "it": "per vedere il contenuto principale", "en": "to show the main content" },
+  "meter_kb": { "it": "scaricati per aprirla", "en": "downloaded to open it" },
+  "meter_third": { "it": "richieste a siti di terzi", "en": "requests to third-party sites" },
+
+  "process_title": { "it": "Come lavoro", "en": "How I work" },
+  "process_lead": { "it": "La volpe del mio logo è un origami: un foglio solo, piegato con ordine. Un sito nasce allo stesso modo.", "en": "The fox in my logo is origami: a single sheet, folded in the right order. A website is made the same way." },
+  "proc1_title": { "it": "Ti ascolto", "en": "I listen" },
+  "proc1_desc": { "it": "Mi racconti la tua attività e cosa deve succedere quando qualcuno apre il sito: una telefonata, una prenotazione, una visita in negozio.", "en": "You tell me about your business and what should happen when someone opens the site: a call, a booking, a visit to the shop." },
+  "proc2_title": { "it": "Disegno", "en": "I design" },
+  "proc2_desc": { "it": "Struttura, testi e grafica. Decidiamo insieme cosa si legge per primo e cosa può aspettare.", "en": "Structure, copy and visuals. We decide together what comes first and what can wait." },
+  "proc3_title": { "it": "Costruisco", "en": "I build" },
+  "proc3_desc": { "it": "Codice su misura, moduli e integrazioni. Lo provo su telefoni e computer veri, non solo nel simulatore.", "en": "Custom code, forms and integrations. I test on real phones and computers, not just in a simulator." },
+  "proc4_title": { "it": "Metto online", "en": "I launch" },
+  "proc4_desc": { "it": "Pubblicazione, controlli di velocità, Google. Ti consegno il sito e ti spiego come usarlo.", "en": "Launch, speed checks, Google. I hand over the site and show you how to use it." },
+
+  "about_title": { "it": "Sono Gabriel", "en": "I’m Gabriel" },
+  "about_p1": { "it": "Sviluppatore full-stack, di Palermo. Dal 2024 lavoro da freelance: siti per chi ha un’attività, dal primo schizzo alla messa online.", "en": "A full-stack developer from Palermo. I have been freelancing since 2024: websites for people who run a business, from the first sketch to launch day." },
+  "about_p2": { "it": "I giochi, i film in 3D e gli strumenti che vedi in questa pagina sono il mio modo di imparare: quello che scopro lì, poi, finisce nei siti che costruisco.", "en": "The games, 3D films and tools on this page are how I learn: what I find out there ends up in the websites I build." },
+  "about_where_l": { "it": "Dove", "en": "Where" },
+  "about_where": { "it": "Palermo, e da remoto in tutta Italia", "en": "Palermo, and remotely across Italy" },
+  "about_with_l": { "it": "Con cosa", "en": "Tools" },
+  "about_with": { "it": "JavaScript, TypeScript, React, Three.js, Tailwind, Python, PHP, MySQL, Git, Docker", "en": "JavaScript, TypeScript, React, Three.js, Tailwind, Python, PHP, MySQL, Git, Docker" },
+  "about_lang_l": { "it": "Lingue", "en": "Languages" },
+  "about_lang": { "it": "Italiano e inglese", "en": "Italian and English" },
+  "about_drag": { "it": "Prova a girarla", "en": "Give it a spin" },
+  "about_github": { "it": "Il codice è su GitHub", "en": "The code is on GitHub" },
+
+  "faq_title": { "it": "Domande frequenti", "en": "Common questions" },
+  "faq_q1": { "it": "Quanto costa un sito?", "en": "How much does a website cost?" },
+  "faq_a1": { "it": "Dipende da cosa deve fare, quindi non ho un listino. Scrivimi due righe: rispondo entro 48 ore e ricevi un preventivo su misura, senza impegno.", "en": "It depends on what it has to do, so there is no price list. Write me a couple of lines: I reply within 48 hours and you get a quote made for you, with no strings attached." },
+  "faq_q2": { "it": "In quanto tempo è pronto?", "en": "How long does it take?" },
+  "faq_a2": { "it": "Una landing page può richiedere pochi giorni, un sito più strutturato da una a tre settimane. I tempi si concordano nel preventivo.", "en": "A landing page can take a few days, a larger site one to three weeks. Timing is agreed in the quote." },
+  "faq_q3": { "it": "Il sito si troverà su Google?", "en": "Will the site show up on Google?" },
+  "faq_a3": { "it": "Lo costruisco perché Google possa leggerlo e capirlo: titoli, testi, dati strutturati, mappa del sito, velocità. Il primo posto, però, non lo può garantire nessuno.", "en": "I build it so that Google can read and understand it: titles, copy, structured data, sitemap, speed. But nobody can guarantee the top spot." },
+  "faq_q4": { "it": "Lavori solo a Palermo?", "en": "Do you only work in Palermo?" },
+  "faq_a4": { "it": "No. A Palermo possiamo vederci di persona; con il resto d’Italia lavoro da remoto.", "en": "No. In Palermo we can meet in person; elsewhere in Italy I work remotely." },
+  "faq_q5": { "it": "E dopo la consegna?", "en": "What happens after launch?" },
+  "faq_a5": { "it": "Se vuoi, continuo a occuparmene io: contenuti nuovi, piccole modifiche e controlli, con un accordo mensile o quando serve.", "en": "I can keep looking after it if you like: new content, small changes and checks, with a monthly agreement or whenever you need it." },
+
+  "contact_title": { "it": "Parliamone", "en": "Let’s talk" },
+  "contact_lead": { "it": "Raccontami cosa ti serve, anche in due righe. Rispondo entro 48 ore.", "en": "Tell me what you need, a couple of lines is enough. I reply within 48 hours." },
+  "form_topic": { "it": "Di cosa hai bisogno?", "en": "What do you need?" },
+  "topic_landing": { "it": "Sito o landing page", "en": "Website or landing page" },
+  "topic_webapp": { "it": "Web app o e-commerce", "en": "Web app or online shop" },
+  "topic_seo": { "it": "SEO e lingue", "en": "SEO and languages" },
+  "topic_care": { "it": "Manutenzione", "en": "Upkeep" },
+  "form_name": { "it": "Nome", "en": "Name" },
+  "form_email": { "it": "Email", "en": "Email" },
+  "form_msg": { "it": "Messaggio", "en": "Message" },
+  "form_name_ph": { "it": "Mario Rossi", "en": "Jane Smith" },
+  "form_email_ph": { "it": "mario@esempio.it", "en": "jane@example.com" },
+  "form_msg_ph": { "it": "Ho un ristorante a Cefalù e vorrei…", "en": "I run a restaurant in Cefalù and I would like…" },
+  "form_consent": { "it": "Ho letto l’<a href=\"./privacy.html\">informativa privacy</a> e acconsento a essere ricontattato.", "en": "I have read the <a href=\"./privacy.html\">privacy policy</a> and agree to be contacted." },
+  "form_wa": { "it": "Invia su WhatsApp", "en": "Send on WhatsApp" },
+  "form_mail": { "it": "Invia per email", "en": "Send by email" },
+  "form_note": { "it": "Questo modulo non salva nulla: il messaggio si apre su WhatsApp o nella tua app di posta, e lo invii tu.", "en": "This form stores nothing: the message opens in WhatsApp or in your mail app, and you send it." },
+  "preview_title": { "it": "Il messaggio che riceverò", "en": "The message I will receive" },
+  "contact_or": { "it": "Oppure scrivimi direttamente:", "en": "Or write to me directly:" },
+  "contact_copy": { "it": "Copia l’indirizzo", "en": "Copy the address" },
+
+  "footer_credits": { "it": "© 2026 Gabriel Lazzara. Progettato e sviluppato a Palermo.", "en": "© 2026 Gabriel Lazzara. Designed and built in Palermo." },
+  "footer_legal": { "it": "Documenti legali", "en": "Legal documents" },
+  "footer_privacy": { "it": "Privacy", "en": "Privacy" },
+  "footer_cookie": { "it": "Cookie", "en": "Cookies" },
+  "footer_imprint": { "it": "Note legali", "en": "Legal notice" },
+  "footer_prefs": { "it": "Preferenze cookie", "en": "Cookie settings" },
+  "footer_social": { "it": "Profili", "en": "Profiles" },
+  "motion_label": { "it": "Animazioni", "en": "Animations" },
+  "footer_top": { "it": "Torna su", "en": "Back to top" },
+
+  "cookie_title": { "it": "Statistiche anonime?", "en": "Anonymous statistics?" },
+  "cookie_text": {
+    "it": "Il tema che scegli resta salvato nel tuo browser. Solo se accetti, conto le visite in forma anonima. <a href=\"./cookie.html\">Dettagli</a>",
+    "en": "The theme you choose stays saved in your browser. Only if you accept do I count visits, anonymously. <a href=\"./cookie.html\">Details</a>"
+  },
+  "cookie_accept": { "it": "Accetto", "en": "Accept" },
+  "cookie_reject": { "it": "No, grazie", "en": "No, thanks" },
+
+  "_runtime": {
+    "it": {
+      "menuOpen": "Apri il menu", "menuClose": "Chiudi il menu",
+      "videoPause": "Ferma il video", "videoPlay": "Avvia il video",
+      "copied": "Copiato",
+      "consent": "Per inviare serve il consenso all’informativa privacy.",
+      "waIntro": "Ciao Gabriel! Ti scrivo dal tuo portfolio.",
+      "name": "Nome", "email": "Email", "topic": "Mi serve",
+      "waOpening": "Apro WhatsApp…", "mailOpening": "Apro la posta…", "retry": "Non si è aperto nulla? Riprova da qui",
+      "subject": "Richiesta dal portfolio",
+      "seconds": "s", "kb": "KB", "thirdOne": "richiesta a siti di terzi", "motionOn": "attive", "motionOff": "ferme"
+    },
+    "en": {
+      "menuOpen": "Open the menu", "menuClose": "Close the menu",
+      "videoPause": "Pause the video", "videoPlay": "Play the video",
+      "copied": "Copied",
+      "consent": "To send this I need your consent to the privacy policy.",
+      "waIntro": "Hi Gabriel! I’m writing from your portfolio.",
+      "name": "Name", "email": "Email", "topic": "I need",
+      "waOpening": "Opening WhatsApp…", "mailOpening": "Opening your mail app…", "retry": "Nothing opened? Try again from here",
+      "subject": "Request from the portfolio",
+      "seconds": "s", "kb": "KB", "thirdOne": "request to a third-party site", "motionOn": "on", "motionOff": "off"
+    }
+  }
+}

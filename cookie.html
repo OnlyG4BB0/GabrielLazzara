@@ -1,67 +1,128 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it" data-lang="it">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0f0a1e">
+    <title>Cookie e tecnologie simili | Gabriel Lazzara</title>
+    <meta name="description" content="Cookie e dati salvati nel browser dal portfolio di Gabriel Lazzara: preferenze, statistiche facoltative e servizi di terzi.">
     <meta name="robots" content="index, follow">
-    <meta name="description" content="Cookie policy e localStorage del portfolio Gabriel Lazzara.">
     <link rel="canonical" href="https://onlyg4bb0.github.io/GabrielLazzara/cookie.html">
-    <title>Cookie policy | Gabriel Lazzara</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./css/main.css?v=58">
-    <link rel="stylesheet" href="./css/legal.css?v=58">
-    <link rel="stylesheet" href="./css/studio.css?v=58">
-    <link rel="stylesheet" href="./css/liquid-glass.css?v=58">
+    <link rel="alternate" hreflang="it" href="https://onlyg4bb0.github.io/GabrielLazzara/cookie.html">
+    <link rel="alternate" hreflang="en" href="https://onlyg4bb0.github.io/GabrielLazzara/en/cookie.html">
+    <link rel="alternate" hreflang="x-default" href="https://onlyg4bb0.github.io/GabrielLazzara/cookie.html">
+    <script>if (new URLSearchParams(location.search).get('lang') === 'en') location.replace('./en/cookie.html');</script>
+    <link rel="icon" type="image/png" sizes="48x48" href="https://onlyg4bb0.github.io/GabrielLazzara/favicon-48.png">
+    <script type="importmap">{"imports":{"./js/base.js":"./js/base.js?v=fecf547e","./js/fold.js":"./js/fold.js?v=57acf63a","./js/fox.js":"./js/fox.js?v=1cb68832","./js/glass.js":"./js/glass.js?v=03120e45","./js/lang-rewrite.js":"./js/lang-rewrite.js?v=86493d4e","./js/legal.js":"./js/legal.js?v=d3793c24","./js/site.js":"./js/site.js?v=487a8b07"}}</script>
     <script>
-        (function () {
-            const saved = localStorage.getItem('portfolio_theme');
-            const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-            document.documentElement.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
-        })();
+        (function (root) {
+            var saved = {};
+            try { saved = { theme: localStorage.getItem('portfolio_theme'), motion: localStorage.getItem('portfolio_motion') }; } catch (e) { /* blocked storage */ }
+            root.classList.add('js');
+            root.dataset.theme = saved.theme === 'light' || saved.theme === 'dark' ? saved.theme : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            if (saved.motion === 'off') root.dataset.motion = 'off';
+        })(document.documentElement);
     </script>
+    <link rel="preload" href="./assets/fonts/mona-sans-wide.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/fonts/mona-sans-text.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./css/site.css?v=d2bfceb0">
 </head>
-<body class="site-body legal-page" data-legal-page="cookie">
-    <header class="legal-header">
-        <div class="site-shell legal-header__inner">
-            <a href="./" class="legal-back">← Portfolio</a>
-            <div class="legal-lang" role="group" aria-label="Lingua">
-                <button type="button" data-legal-lang="it" class="is-active" aria-pressed="true">IT</button>
-                <button type="button" data-legal-lang="en" aria-pressed="false">EN</button>
+
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="fox" viewBox="8 12 84 76"><polygon points="25,15 40,40 10,45" fill="#d8b4fe"/><polygon points="75,15 60,40 90,45" fill="#a855f7"/><polygon points="10,45 40,40 50,85" fill="#9333ea"/><polygon points="90,45 60,40 50,85" fill="#4f46e5"/><polygon points="40,40 60,40 50,48" fill="#f0abfc"/><polygon points="40,40 50,48 50,85" fill="#dc90fb"/><polygon points="60,40 50,48 50,85" fill="#8b74f8"/><polygon points="46,77 54,77 50,85" fill="#fff"/></symbol>
+        <symbol id="i-go" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14m6-6-6 6-6-6"/></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.5h3v13H8zM13.5 5.5h3v13h-3z"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+        <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+        <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.8 14.2A8.2 8.2 0 0 1 9.8 4.2a8.2 8.2 0 1 0 10 10Z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17zM4 6.5l8 6.5 8-6.5"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h10.5v10.5H9zM15 9V4.5H4.5V15H9"/></symbol>
+        <symbol id="i-code" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+    </svg>
+
+    <a class="skip" href="#main">Vai al contenuto principale</a>
+
+    <header class="nav">
+        <div class="wrap nav-bar glass" data-lens="14 20 1">
+            <a class="brand" href="./" aria-label="Gabriel Lazzara, pagina iniziale">
+                <svg aria-hidden="true"><use href="#fox"/></svg><span aria-hidden="true">Gabriel</span>
+            </a>
+            <div class="nav-actions">
+                <button class="round theme-btn glass press" type="button" data-theme-toggle aria-label="Cambia tema, chiaro o scuro"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+                <a class="lang glass press" href="./en/cookie.html" hreflang="en"><i aria-hidden="true"></i><span>IT</span><span>EN</span><b class="sr-only" lang="en">Read this site in English</b></a>
             </div>
         </div>
     </header>
-    <main class="legal-main site-shell">
-        <article id="legal-content" class="legal-article glass-panel">
-            <h1 id="legal-title">Cookie e tecnologie simili</h1>
-            <p id="legal-updated" class="legal-updated">Ultimo aggiornamento: 14 giugno 2026</p>
-        </article>
+
+    <section class="consent glass is-off" id="consent" aria-labelledby="consent-title" hidden>
+        <strong id="consent-title">Statistiche anonime?</strong>
+        <p>Il tema che scegli resta salvato nel tuo browser. Solo se accetti, conto le visite in forma anonima. <a href="./cookie.html">Dettagli</a></p>
+        <div>
+            <button class="btn btn-line" type="button" data-consent="yes">Accetto</button>
+            <button class="btn btn-line" type="button" data-consent="no">No, grazie</button>
+        </div>
+    </section>
+
+    <main class="doc" id="main">
+        <div class="wrap">
+            <h1>Cookie e tecnologie simili</h1>
+            <p class="updated">Ultimo aggiornamento: 22 dicembre 2026</p>
+
+            <section>
+                <h2>1. Cosa utilizziamo</h2>
+                <p>Questo sito <strong>non usa cookie</strong>. Salva soltanto le tre preferenze qui sotto nella memoria del tuo browser (localStorage), che è una tecnologia simile. Nessuna serve a profilarti.</p>
+            </section>
+
+            <section>
+                <h2>2. Necessari (sempre attivi)</h2>
+                <table role="table">
+                    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Nome</th><th role="columnheader" scope="col">Tipo</th><th role="columnheader" scope="col">Finalità</th><th role="columnheader" scope="col">Durata</th></tr></thead>
+                    <tbody role="rowgroup">
+                        <tr role="row"><td role="cell" data-label="Nome"><code>portfolio_theme</code></td><td role="cell" data-label="Tipo">localStorage</td><td role="cell" data-label="Finalità">Tema chiaro/scuro</td><td role="cell" data-label="Durata">Fino a cancellazione</td></tr>
+                        <tr role="row"><td role="cell" data-label="Nome"><code>portfolio_motion</code></td><td role="cell" data-label="Tipo">localStorage</td><td role="cell" data-label="Finalità">Animazioni attive o ferme</td><td role="cell" data-label="Durata">Fino a cancellazione</td></tr>
+                        <tr role="row"><td role="cell" data-label="Nome"><code>portfolio_consent_v1</code></td><td role="cell" data-label="Tipo">localStorage</td><td role="cell" data-label="Finalità">La tua scelta sulle statistiche</td><td role="cell" data-label="Durata">12 mesi</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <h2>3. Statistiche (solo con il tuo consenso)</h2>
+                <p>Se accetti, il sito carica <strong>Plausible Analytics</strong>: statistiche aggregate, senza cookie. Conta le visite, con il tempo passato sulla pagina e quanto è stata letta, i progetti aperti con «Prova qui» e, quando usi il modulo, il canale e il tipo di richiesta scelti. Mai il nome, l’email o il messaggio.</p>
+                <p>Puoi rifiutare, o cambiare idea quando vuoi, da <button type="button" class="link" data-open-consent>Preferenze cookie</button>: se revochi il consenso la pagina si ricarica e le statistiche si fermano subito.</p>
+            </section>
+
+            <section>
+                <h2>4. Terze parti (risorse esterne)</h2>
+                <p>Senza il tuo consenso alle statistiche, le pagine di questo sito non caricano nulla da terzi: caratteri, immagini, video e codice arrivano tutti dallo stesso server, ospitato da GitHub Pages, che può registrare log tecnici.</p>
+                <p>Con il pulsante «Prova qui» si apre un progetto separato, con le proprie risorse, solo quando lo premi. Alcuni caricano caratteri da Google Fonts o librerie da cdnjs, unpkg e jsDelivr. TeaAmo mostra una mappa di Google e le foto dei prodotti da Glovo; Weatherflow chiede i dati a OpenWeatherMap e un’icona a icon-icons.com; BLOCKSTRIKE si collega al suo server di gioco; le stanze online di Only Ball usano PeerJS, Google e Twilio per mettere in contatto i giocatori; i pulsanti AI di Liquid Cube usano Google Gemini. Questi servizi ricevono il tuo indirizzo IP.</p>
+                <p>I giochi possono salvare i tuoi progressi nel browser. I collegamenti a siti esterni seguono le informative di quei siti.</p>
+            </section>
+
+            <section>
+                <h2>5. Come gestire le preferenze</h2>
+                <p>Puoi cancellare i dati del sito dalle impostazioni del browser, cambiare la tua scelta da «Preferenze cookie» o usare la modalità di navigazione privata. La revoca ferma le statistiche; le preferenze necessarie restano nel browser finché non le cancelli.</p>
+            </section>
+        </div>
     </main>
-    <footer class="legal-footer site-shell">
-        <nav aria-label="Documenti legali">
+
+    <footer class="doc-foot">
+        <nav class="wrap" aria-label="Documenti legali">
             <a href="./privacy.html">Privacy</a>
-            <a href="./cookie.html">Cookie</a>
+            <a href="./cookie.html" aria-current="page">Cookie</a>
             <a href="./note-legali.html">Note legali</a>
-            <a href="./">Home</a>
+            <button type="button" class="link" data-open-consent>Preferenze cookie</button>
         </nav>
-        <p class="text-gray-500 text-sm">© 2026 Gabriel Lazzara</p>
     </footer>
 
-    <div id="cookie-consent" class="glass-panel" role="dialog" aria-labelledby="cookie-consent-title" aria-hidden="true" hidden>
-        <p id="cookie-consent-title" class="cookie-consent__title">Cookie e privacy</p>
-        <p class="cookie-consent__text">Usiamo storage locale per lingua/tema e, solo se accetti, statistiche anonime. <a href="./cookie.html">Cookie policy</a> · <a href="./privacy.html">Privacy</a></p>
-        <div class="cookie-consent__actions">
-            <button type="button" class="cookie-consent__btn cookie-consent__btn--primary" data-consent-accept>Accetta tutto</button>
-            <button type="button" class="cookie-consent__btn cookie-consent__btn--ghost" data-consent-necessary>Solo necessari</button>
-            <button type="button" class="cookie-consent__btn cookie-consent__btn--ghost" data-consent-reject>Rifiuta analytics</button>
-        </div>
-    </div>
-
-    <script src="./js/site-config.js"></script>
-    <script src="./js/legal-content.js"></script>
-    <script src="./js/consent.js?v=58" defer></script>
-    <script src="./js/legal-page.js?v=58" defer></script>
-    <script src="./js/liquid-glass.js?v=58" defer></script>
+    <script type="module" src="./js/legal.js?v=d3793c24"></script>
 </body>
+
 </html>
