@@ -31,6 +31,14 @@ const allDone = (list) => Promise.allSettled(list.map((a) => a.finished));
 export function settle() {
     [...live].forEach((a) => a.finish());
     counters.forEach((stop) => stop());
+    waiting.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight + 40) here(el); });
+}
+
+/** It stops waiting, without a gesture. */
+function here(el) {
+    arrive.unobserve(el);
+    waiting.delete(el);
+    el.classList.remove('wait');
 }
 
 /* ---------- Titles: a strip of paper folded at every line ---------- */
@@ -351,7 +359,7 @@ const arrive = new IntersectionObserver((entries) => {
             e.target.classList.remove('wait');
             way.get(e.target)(e.target, Math.min(i, 9) * 80);
         });
-}, { rootMargin: '0px 0px -9% 0px' });
+}, { rootMargin: `0px 0px ${-Math.min(90, Math.round(innerHeight * 0.09))}px 0px` }); // never more: below the last lines there is nothing to scroll
 
 function wait(el, how) {
     if (el.getBoundingClientRect().top < innerHeight) return; // already in front of you
@@ -363,8 +371,7 @@ function wait(el, how) {
 
 function showAll() {
     settle();
-    waiting.forEach((el) => { arrive.unobserve(el); el.classList.remove('wait'); });
-    waiting.clear();
+    waiting.forEach(here);
     $$('.wait').forEach((el) => el.classList.remove('wait'));
 }
 
@@ -425,6 +432,7 @@ function hand() {
 /** The message leaves: its sheet folds into a dart and flies away, then a new sheet is put down. */
 export function sendOff(sheet) {
     if (calm()) return;
+    here(sheet); // on a phone it may still be waiting below the button
     const r = sheet.getBoundingClientRect();
     const dart = sheet.cloneNode(true);
     dart.removeAttribute('id');
@@ -437,7 +445,7 @@ export function sendOff(sheet) {
     const thin = 'polygon(50% 0%, 72% 60%, 72% 100%, 50% 100%, 28% 100%, 28% 60%)';
     const plane = 'polygon(50% 0%, 96% 88%, 58% 74%, 50% 100%, 42% 74%, 4% 88%)';
     const [w, h] = [innerWidth - r.left, r.top + r.height + 200];
-    play(dart, [
+    const flight = play(dart, [
         { clipPath: flat, backgroundPosition: '0% 0', color: '#24103a', transform: 'perspective(70rem)', offset: 0, easing: FOLD },
         { clipPath: house, backgroundPosition: '12% 0', color: '#24103a', transform: 'perspective(70rem) rotateX(18deg)', offset: 0.15, easing: FOLD },
         { clipPath: thin, backgroundPosition: '50% 0', color: 'transparent', transform: 'perspective(70rem) rotateX(24deg) scale(0.86)', offset: 0.29, easing: 'ease-in' },
@@ -446,10 +454,15 @@ export function sendOff(sheet) {
         { clipPath: plane, transform: 'perspective(70rem) translate(-1.5rem, 1.5rem) rotate(38deg) rotateX(28deg) rotateY(0deg) scale(0.6)', offset: 0.56, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)' },
         { clipPath: plane, transform: `perspective(70rem) translate(${(w * 0.45).toFixed()}px, ${(-h * 0.42).toFixed()}px) rotate(52deg) rotateX(20deg) rotateY(-24deg) scale(0.42)`, offset: 0.82, easing: 'linear' },
         { clipPath: plane, transform: `perspective(70rem) translate(${w.toFixed()}px, ${(-h).toFixed()}px) rotate(44deg) rotateX(10deg) rotateY(-30deg) scale(0.26)`, backgroundPosition: '50% 0', color: 'transparent', offset: 1 },
-    ], { duration: 2300, easing: 'linear', fill: 'both' }).finished.catch(() => {}).then(() => {
+    ], { duration: 2300, easing: 'linear', fill: 'both' });
+    // WhatsApp opens on top of the page: the dart waits for you to come back
+    const hold = () => (document.hidden ? flight.pause() : flight.play());
+    document.addEventListener('visibilitychange', hold);
+    flight.finished.catch(() => {}).then(() => {
+        document.removeEventListener('visibilitychange', hold);
         dart.remove();
         sheet.classList.remove('wait');
-        note(sheet, 0);
+        if (!calm()) note(sheet, 0);
     });
 }
 
@@ -472,12 +485,7 @@ function noWaiting(e) {
     if (!e.target.matches?.(':focus-visible')) return;
     const place = e.target.closest('.sheet, section, footer');
     if (!place) return;
-    waiting.forEach((el) => {
-        if (!place.contains(el)) return;
-        arrive.unobserve(el);
-        waiting.delete(el);
-        el.classList.remove('wait');
-    });
+    waiting.forEach((el) => { if (place.contains(el)) here(el); });
     $$('.wait', place).forEach((el) => el.classList.remove('wait'));
     [...live].forEach((a) => { if (place.contains(a.effect.target)) a.finish(); });
 }

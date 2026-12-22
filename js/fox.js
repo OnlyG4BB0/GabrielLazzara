@@ -1139,7 +1139,7 @@ export class Fox {
         const p = { ...place, x: place.x + g.x, y: place.y + g.y, s: place.s + g.s };
         const box = this.stage.getBoundingClientRect();
         this.time += dt;
-        this.born = reducedMotion.matches || this.paused ? 1 : Math.min(1, this.born + dt / 1.9);
+        this.born = reducedMotion.matches || this.paused || this.tired ? 1 : Math.min(1, this.born + dt / 1.9);
         const intro = easeOut(this.born);
         const t = this.time;
 
