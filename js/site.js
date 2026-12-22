@@ -438,6 +438,8 @@ if (matchMedia('(hover: hover)').matches) {
 
 /* ---------- This page, measured on this device ---------- */
 let lcp = 0;
+let hidden = document.visibilityState !== 'visible'; // in a background tab the first paint waits for the visitor: it says nothing about speed
+document.addEventListener('visibilitychange', () => { hidden ||= !lcp; }, { once: true });
 let moved = Infinity; // when the visitor first scrolls: what loads after that is not part of opening the page
 addEventListener('scroll', () => { moved = performance.now(); }, { once: true, passive: true });
 try {
@@ -459,7 +461,7 @@ function measurePage() {
     const bytes = files.reduce((sum, r) => sum + weigh(r), weigh(nav));
     const third = performance.getEntriesByType('resource').filter((r) => /^http/.test(r.name) && new URL(r.name).host !== location.host);
     const number = (v, digits) => new Intl.NumberFormat(root.dataset.lang, { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(v);
-    const seconds = (lcp || loaded) / 1000;
+    const seconds = ((!hidden && lcp) || loaded) / 1000;
     $('[data-meter="lcp"]').textContent = `${number(seconds, seconds < 10 ? 2 : 0)} ${ui.seconds}`;
     $('[data-meter="kb"]').textContent = `${number(bytes / 1024, 0)} ${ui.kb}`;
     $('[data-meter="third"]').textContent = number(third.length, 0);

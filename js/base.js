@@ -34,15 +34,25 @@ const barColour = () => {
 };
 
 export function theme(onChange = () => {}) {
+    const paint = (name) => {
+        root.dataset.theme = name;
+        barColour();
+        onChange();
+    };
+    // Changed on another page or in another tab: this one follows, also when "Back" brings it back as it was
+    const follow = () => {
+        const saved = store.get('portfolio_theme');
+        if ((saved === 'light' || saved === 'dark') && saved !== root.dataset.theme) paint(saved);
+    };
+    addEventListener('pageshow', (e) => { if (e.persisted) follow(); });
+    addEventListener('storage', (e) => { if (e.key === 'portfolio_theme') follow(); });
     barColour();
     document.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-theme-toggle]');
         if (!btn) return;
         const apply = () => {
-            root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+            paint(root.dataset.theme === 'light' ? 'dark' : 'light');
             store.set('portfolio_theme', root.dataset.theme);
-            barColour();
-            onChange();
         };
         if (!document.startViewTransition || calm()) {
             apply();
@@ -80,8 +90,12 @@ export function track(event, props) {
     window.plausible(event, props ? { props } : undefined);
 }
 
+let refused = false;
 function countVisits() {
     if ($('#plausible-script')) return;
+    // A script that is running cannot be unloaded: after a no, given here or on another page, it hears nothing more
+    const quiet = (e) => { if (refused || readChoice()?.analytics === false) e.stopImmediatePropagation(); };
+    ['visibilitychange', 'blur', 'pageshow'].forEach((type) => addEventListener(type, quiet, true));
     const script = document.createElement('script');
     script.id = 'plausible-script';
     script.defer = true;
@@ -108,18 +122,27 @@ export function consent() {
         if (opener) opener.focus({ preventScroll: true });
         opener = null;
     };
-    const choose = (analytics) => {
-        store.set(CONSENT, JSON.stringify({ version: 1, necessary: true, analytics, ts: Date.now() }));
+    const obey = (analytics) => {
         if (!analytics && $('#plausible-script')) {
-            // A script that is already running cannot be unloaded: keep it quiet and start again without it
-            ['visibilitychange', 'blur'].forEach((type) => addEventListener(type, (e) => e.stopImmediatePropagation(), true));
+            refused = true;
             dispatchEvent(new Event('site:restart'));
             location.reload();
             return;
         }
         if (analytics) countVisits();
-        hide();
+        if (!box.hidden) hide();
     };
+    const choose = (analytics) => {
+        store.set(CONSENT, JSON.stringify({ version: 1, necessary: true, analytics, ts: Date.now() }));
+        obey(analytics);
+    };
+    // The answer may have been given on another page or in another tab
+    const follow = () => {
+        const saved = readChoice();
+        if (saved) obey(saved.analytics);
+    };
+    addEventListener('pageshow', (e) => { if (e.persisted) follow(); }, true);
+    addEventListener('storage', (e) => { if (e.key === CONSENT) follow(); });
     $('[data-consent="yes"]', box).addEventListener('click', () => choose(true));
     $('[data-consent="no"]', box).addEventListener('click', () => choose(false));
     box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && readChoice()) hide(); });
@@ -146,7 +169,7 @@ export function consent() {
 
     const saved = readChoice();
     if (saved && saved.analytics) countVisits();
-    if (!saved) setTimeout(show, 1200);
+    if (!saved) setTimeout(() => { if (!readChoice()) show(); }, 1200);
 }
 
 export { glass };
