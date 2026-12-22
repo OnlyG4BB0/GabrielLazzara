@@ -909,7 +909,7 @@ export class Fox {
             });
             s.addEventListener('pointermove', (e) => {
                 if (!last || !e.isPrimary) return;
-                if (!e.buttons) { drop(); return; } // the release went to a menu or to another window
+                if (e.pointerType === 'mouse' && !e.buttons) { drop(); return; } // the release went to a menu or to another window
                 const k = 2.6 / Math.max(this.renderer.w || 1, 200);
                 this.spin.vy = (e.clientX - last[0]) * k * 60;
                 this.spin.vp = (e.clientY - last[1]) * k * 60;

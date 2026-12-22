@@ -222,6 +222,7 @@ function footage(src) {
 // takes them for a video call and slows the whole screen down to their 30 frames a second
 let turn = null;
 let ready = []; // the clips in view that may play
+let chosen = null; // started by hand: it may play although another one is more in view
 const clips = $$('[data-clip]').map((el) => {
     const src = new URL(el.dataset.clip, document.baseURI).href;
     const btn = $('.clip-btn', el);
@@ -261,14 +262,14 @@ const clips = $$('[data-clip]').map((el) => {
                 else clip.video.pause();
             }
         }
-        const still = clip.stopped || (waits && !run);
-        btn.classList.toggle('is-paused', still);
-        btn.setAttribute('aria-label', still ? ui.videoPlay : ui.videoPause);
+        btn.classList.toggle('is-paused', !run);
+        btn.setAttribute('aria-label', run ? ui.videoPause : ui.videoPlay);
     };
     btn.addEventListener('click', () => {
         if (btn.classList.contains('is-paused')) {
             clip.stopped = false;
             turn = clip;
+            chosen = clip;
         } else {
             clips.forEach((c) => { if (c.sheet === sheet) c.stopped = true; }); // or the other one would start
         }
@@ -284,8 +285,8 @@ const clips = $$('[data-clip]').map((el) => {
 function syncClips() {
     const share = clips.map((c) => (c.stopped || hold || document.hidden ? 0 : c.inView()));
     const most = Math.max(...share);
-    ready = clips.filter((c, i) => share[i] >= 0.3 && share[i] > most - 0.2);
-    if (ready.length && !ready.includes(turn)) [turn] = ready;
+    ready = clips.filter((c, i) => share[i] >= 0.3 && (c === chosen || share[i] > most - 0.2));
+    if (!ready.includes(turn)) turn = ready.find((c) => c.el.parentElement.matches(':hover')) || ready[0];
     clips.forEach((c) => c.sync());
 }
 onScroll.push(syncClips);

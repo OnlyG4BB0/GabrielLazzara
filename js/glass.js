@@ -30,7 +30,7 @@ function lensMap(w, h, radius, bevel) {
     const cw = Math.max(2, Math.round(w * s));
     const ch = Math.max(2, Math.round(h * s));
     const row = Math.ceil((cw * 3) / 4) * 4;
-    const file = new Uint8Array(54 + row * ch);
+    const file = new Uint8ClampedArray(54 + row * ch);
     const head = new DataView(file.buffer);
     head.setUint16(0, 0x424d); // "BM", then size, start of the pixels, width, height, one plane of 24 bits
     [[2, file.length], [10, 54], [14, 40], [18, cw], [22, ch], [26, 1 + (24 << 16)]].forEach(([at, v]) => head.setUint32(at, v, true));

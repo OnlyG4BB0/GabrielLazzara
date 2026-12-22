@@ -271,8 +271,10 @@ p, li { text-wrap: pretty; }
         inset 0 0 22px -12px rgba(255, 255, 255, 0.45);
 }
 
-/* The bar passes over bright photographs: a little more smoke keeps its words at 4.5:1 */
-.nav-bar.glass[data-on="dark"] { --g-top: rgba(48, 26, 86, 0.64); --g-low: rgba(14, 6, 32, 0.58); }
+/* The bar passes over photographs and large titles: a little more body keeps its words at 4.5:1 */
+.nav-bar.glass[data-on="dark"],
+:root:not([data-theme="light"]) .nav-bar.glass { --g-top: rgba(48, 26, 86, 0.68); --g-low: rgba(14, 6, 32, 0.62); }
+[data-theme="light"] .nav-bar.glass:not([data-on="dark"]) { --g-top: rgba(255, 255, 255, 0.52); --g-low: rgba(255, 255, 255, 0.42); }
 
 /* Clear glass above a light sheet, in the dark theme too */
 :root:not([data-theme="light"]) [data-on="light"].glass,
@@ -1225,12 +1227,12 @@ html:not(.js) .about-hint,
 
 /* ---------- 15. Dialogs and consent ---------- */
 /* The page behind holds still: keys and wheel would reach it through a game */
-:root:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+:root:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; background: color-mix(in srgb, var(--paper) 18%, #06030e); }
 
 dialog { border: 0; padding: 0; color: #fff; }
 dialog::backdrop { background: rgba(6, 3, 14, 0.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 
-.player { width: min(100vw, 100rem); height: 100dvh; max-width: none; max-height: none; margin: auto; background: transparent; overflow: hidden; }
+.player { width: min(100%, 100rem); height: 100dvh; max-width: none; max-height: none; margin: auto; background: transparent; overflow: hidden; }
 .player[open] { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.75rem max(clamp(0.75rem, 2vw, 1.5rem), var(--side)) max(clamp(0.75rem, 2vw, 1.5rem), env(safe-area-inset-bottom, 0px)); }
 .player-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; }
 .player-bar h2 { font-size: clamp(1.1rem, 2vw, 1.6rem); }
@@ -1248,7 +1250,7 @@ dialog::backdrop { background: rgba(6, 3, 14, 0.82); -webkit-backdrop-filter: bl
     #player-tab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
-.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; background: transparent; }
+.lightbox { width: 100%; height: 100dvh; max-width: none; max-height: none; background: transparent; }
 .lightbox[open] { display: grid; place-items: center; }
 .lightbox figure { width: min(94vw, calc(84dvh * 16 / 9)); }
 .lightbox img { width: 100%; }
