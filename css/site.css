@@ -119,9 +119,7 @@ html {
     background: var(--paper);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    html:not([data-motion="off"]) { scroll-behavior: smooth; }
-}
+html:not([data-motion="off"]) { scroll-behavior: smooth; }
 
 body {
     margin: 0;
@@ -884,9 +882,7 @@ html:not(.js) .hero .fox-stage,
 
 .js .dots.is-seen .gone { --wipe: 100%; }
 /* The five that are left */
-@media (prefers-reduced-motion: no-preference) {
-    :root:not([data-motion="off"]) .dots.is-seen .left path { animation: left-over 1.1s 2.3s var(--spring); }
-}
+:root:not([data-motion="off"]) .dots.is-seen .left path { animation: left-over 1.1s 2.3s var(--spring); }
 @keyframes left-over { 35% { stroke-width: 10.5; } }
 
 /* The smaller ones: a plain index */
@@ -1046,15 +1042,15 @@ html:not(.js) .fold-flat,
 .steps h3 { margin-top: 0.8rem; font-size: clamp(1.9rem, 3.4vw, 3.4rem); }
 .steps p { margin-top: 0.9rem; max-width: 42ch; font-size: var(--t-lead); line-height: 1.5; color: var(--ink-2); }
 
-@media (prefers-reduced-motion: no-preference) {
-    .js .steps li > * { transition: opacity 0.4s, translate 0.8s var(--out) var(--late, 0s), transform 0.8s var(--spring); }
+:root:not([data-motion="off"]) {
+    &.js .steps li > * { transition: opacity 0.4s, translate 0.8s var(--out) var(--late, 0s), transform 0.8s var(--spring); }
     .steps h3 { --late: 0.05s; }
     .steps p { --late: 0.1s; }
-    .js:not(.no-fold) .steps li:not(.is-now) > :not(b) { translate: var(--aside, 2.5rem 0); }
-    .js:not(.no-fold) .steps li:not(.is-now) > b { transform: perspective(4em) rotateX(62deg); }
+    &.js:not(.no-fold) .steps li:not(.is-now) > :not(b) { translate: var(--aside, 2.5rem 0); }
+    &.js:not(.no-fold) .steps li:not(.is-now) > b { transform: perspective(4em) rotateX(62deg); }
     /* Dimmed, but still readable: at least 4.5:1 in both themes */
-    .js:not(.no-fold) .steps li:not(.is-now) > * { opacity: 0.68; }
-    .js[data-theme="light"]:not(.no-fold) .steps li:not(.is-now) > * { opacity: 0.82; }
+    &.js:not(.no-fold) .steps li:not(.is-now) > * { opacity: 0.68; }
+    &.js[data-theme="light"]:not(.no-fold) .steps li:not(.is-now) > * { opacity: 0.82; }
 }
 
 @media (max-width: 860px) {
@@ -1277,18 +1273,16 @@ dialog { border: 0; padding: 0; color: #fff; }
 dialog::backdrop { background: rgba(6, 3, 14, 0.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 
 /* A window opens like a sheet lifted from the table, and is put back when it closes */
-@media (prefers-reduced-motion: no-preference) {
-    :root:not([data-motion="off"]) :is(.player, .lightbox) { opacity: 0; transition: opacity 0.3s, transform 0.5s var(--out), overlay 0.3s allow-discrete, display 0.3s allow-discrete; }
-    :root:not([data-motion="off"]) .player { transform: perspective(90rem) translateY(5rem) rotateX(-16deg) scale(0.9); }
-    :root:not([data-motion="off"]) :is(.player, .lightbox)[open] { opacity: 1; transform: none; transition-duration: 0.35s, 0.75s, 0.35s, 0.35s; }
-    @starting-style {
-        :root:not([data-motion="off"]) :is(.player, .lightbox)[open] { opacity: 0; }
-        :root:not([data-motion="off"]) .player[open] { transform: perspective(90rem) translateY(9rem) rotateX(-26deg) scale(0.84); }
-    }
-    dialog::backdrop { opacity: 0; transition: opacity 0.35s, overlay 0.35s allow-discrete, display 0.35s allow-discrete; }
-    dialog[open]::backdrop { opacity: 1; }
-    @starting-style { dialog[open]::backdrop { opacity: 0; } }
+:root:not([data-motion="off"]) :is(.player, .lightbox) { opacity: 0; transition: opacity 0.3s, transform 0.5s var(--out), overlay 0.3s allow-discrete, display 0.3s allow-discrete; }
+:root:not([data-motion="off"]) .player { transform: perspective(90rem) translateY(5rem) rotateX(-16deg) scale(0.9); }
+:root:not([data-motion="off"]) :is(.player, .lightbox)[open] { opacity: 1; transform: none; transition-duration: 0.35s, 0.75s, 0.35s, 0.35s; }
+@starting-style {
+    :root:not([data-motion="off"]) :is(.player, .lightbox)[open] { opacity: 0; }
+    :root:not([data-motion="off"]) .player[open] { transform: perspective(90rem) translateY(9rem) rotateX(-26deg) scale(0.84); }
 }
+:root:not([data-motion="off"]) dialog::backdrop { opacity: 0; transition: opacity 0.35s, overlay 0.35s allow-discrete, display 0.35s allow-discrete; }
+:root:not([data-motion="off"]) dialog[open]::backdrop { opacity: 1; }
+@starting-style { :root:not([data-motion="off"]) dialog[open]::backdrop { opacity: 0; } }
 
 .player { width: min(100%, 100rem); height: 100dvh; max-width: none; max-height: none; margin: auto; background: transparent; overflow: hidden; flex-direction: column; gap: 0.6rem; padding: 0.75rem max(clamp(0.75rem, 2vw, 1.5rem), var(--side)) max(clamp(0.75rem, 2vw, 1.5rem), env(safe-area-inset-bottom, 0px)); }
 .player[open] { display: flex; }
@@ -1430,35 +1424,33 @@ dialog::backdrop { background: rgba(6, 3, 14, 0.82); -webkit-backdrop-filter: bl
 @keyframes drop { 0% { transform: translateY(-8rem); } 60% { transform: translateY(0.5rem); } }
 @keyframes stretch { 0% { clip-path: inset(0 calc(50% - 2rem) round 99px); } 85% { clip-path: inset(0 -0.6rem round 99px); } 100% { clip-path: inset(-4rem -4rem -6rem round 99px); } }
 
-@media (prefers-reduced-motion: no-preference) {
-    :root:not([data-motion="off"]) {
-        .hero-name > span { transform-origin: 50% 0; animation: strip 1.25s 0.05s backwards; }
-        .hero-name > span + span { animation-delay: 0.22s; }
-        .hero-role { transform-origin: 50% 0; animation: strip 1.1s 0.42s backwards; }
-        .hero-foot p { animation: rise 1s 0.62s var(--out) backwards; }
-        .hero-foot .btn { animation: pop 0.8s 0.78s var(--spring) backwards; }
-        .hero-foot .btn + .btn { animation-delay: 0.88s; }
-        .hero-creases { animation: crease 2.2s 0.05s backwards; }
-        .hero-foot .icon-down { animation: nudge 3.4s 3.5s ease-in-out 6; }
-        .nav-bar { animation: drop 0.7s 0.1s cubic-bezier(0.3, 0, 0.3, 1) backwards, stretch 0.75s 0.52s cubic-bezier(0.4, 0, 0.1, 1) backwards; }
-        .nav-bar > * { animation: rise 0.7s 0.86s var(--out) backwards; }
-        .doc h1, .lost h1 { transform-origin: 50% 0; animation: strip 1.1s 0.05s backwards; }
-        .doc .updated, .doc section, .lost p, .lost .btn { animation: rise 0.9s 0.3s var(--out) backwards; }
-        .doc section + section { animation-delay: 0.4s; }
-        .lost svg { animation: pop 0.9s 0.2s var(--spring) backwards; }
+:root:not([data-motion="off"]) {
+    .hero-name > span { transform-origin: 50% 0; animation: strip 1.25s 0.05s backwards; }
+    .hero-name > span + span { animation-delay: 0.22s; }
+    .hero-role { transform-origin: 50% 0; animation: strip 1.1s 0.42s backwards; }
+    .hero-foot p { animation: rise 1s 0.62s var(--out) backwards; }
+    .hero-foot .btn { animation: pop 0.8s 0.78s var(--spring) backwards; }
+    .hero-foot .btn + .btn { animation-delay: 0.88s; }
+    .hero-creases { animation: crease 2.2s 0.05s backwards; }
+    .hero-foot .icon-down { animation: nudge 3.4s 3.5s ease-in-out 6; }
+    .nav-bar { animation: drop 0.7s 0.1s cubic-bezier(0.3, 0, 0.3, 1) backwards, stretch 0.75s 0.52s cubic-bezier(0.4, 0, 0.1, 1) backwards; }
+    .nav-bar > * { animation: rise 0.7s 0.86s var(--out) backwards; }
+    .doc h1, .lost h1 { transform-origin: 50% 0; animation: strip 1.1s 0.05s backwards; }
+    .doc .updated, .doc section, .lost p, .lost .btn { animation: rise 0.9s 0.3s var(--out) backwards; }
+    .doc section + section { animation-delay: 0.4s; }
+    .lost svg { animation: pop 0.9s 0.2s var(--spring) backwards; }
 
-        /* The pile: a covered sheet sinks a little under the next one. Not on phones: shrinking a
-           sheet draws it again at every step, and its words tremble */
-        @media (min-width: 1021px) and (hover: hover) { &.js .sheet { scale: calc(1 - var(--sink, 0) * 0.054); transform-origin: 50% calc(100% - 50svh); } }
+    /* The pile: a covered sheet sinks a little under the next one. Not on phones: shrinking a
+       sheet draws it again at every step, and its words tremble */
+    @media (min-width: 1021px) and (hover: hover) { &.js .sheet { scale: calc(1 - var(--sink, 0) * 0.054); transform-origin: 50% calc(100% - 50svh); } }
 
-        /* Devices and pearls lean towards the pointer */
-        .screen, .phone { transition: rotate 0.9s var(--out), translate 0.9s var(--out); }
-        .rb-media { perspective: 80rem; }
-        .screen { rotate: y calc(var(--tx, 0) * 3.5deg); }
-        .phone { rotate: y calc(var(--tx, 0) * -9deg); translate: calc(var(--tx, 0) * 0.8rem) calc(var(--ty, 0) * 0.6rem); }
-        .pearl { translate: calc(var(--tx, 0) * var(--near) * -1.6rem) calc(var(--ty, 0) * var(--near) * -1.2rem); transition: translate 1.1s var(--out); }
-        .is-live .pearl i { animation: bob var(--t) ease-in-out var(--from) infinite alternate; }
-    }
+    /* Devices and pearls lean towards the pointer */
+    .screen, .phone { transition: rotate 0.9s var(--out), translate 0.9s var(--out); }
+    .rb-media { perspective: 80rem; }
+    .screen { rotate: y calc(var(--tx, 0) * 3.5deg); }
+    .phone { rotate: y calc(var(--tx, 0) * -9deg); translate: calc(var(--tx, 0) * 0.8rem) calc(var(--ty, 0) * 0.6rem); }
+    .pearl { translate: calc(var(--tx, 0) * var(--near) * -1.6rem) calc(var(--ty, 0) * var(--near) * -1.2rem); transition: translate 1.1s var(--out); }
+    .is-live .pearl i { animation: bob var(--t) ease-in-out var(--from) infinite alternate; }
 }
 
 .pearl { position: absolute; width: var(--d); height: var(--d); pointer-events: none; }
@@ -1470,15 +1462,24 @@ dialog::backdrop { background: rgba(6, 3, 14, 0.82); -webkit-backdrop-filter: bl
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
-}
-
+/* Less motion: asked for by the system, or with the switch in the footer */
 [data-motion="off"] *,
 [data-motion="off"] *::before,
 [data-motion="off"] *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+
+/* Nothing travels then, but the menu still comes and goes with a short fade */
+@media (max-width: 1020px) {
+    [data-motion="off"] .menu { clip-path: none; transition: opacity 0.24s, visibility 0s 0.24s !important; }
+    [data-motion="off"] .menu.is-open { transition: opacity 0.24s, visibility 0s !important; }
+    [data-motion="off"] .menu li { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:not(.js) { scroll-behavior: auto; }
+    html:not(.js) *,
+    html:not(.js) *::before,
+    html:not(.js) *::after { animation: none !important; transition: none !important; }
+}
 
 @media (prefers-reduced-transparency: reduce) {
     .glass,

@@ -15,10 +15,9 @@
    - the lamp     the pointer is the lamp. Move it and the light moves
 
    WebGL2, no libraries. Without WebGL2 the static SVG fox in the markup stays;
-   with reduced motion a single still frame is drawn.
+   with animations off a single still frame is drawn.
    ========================================================================== */
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
 /* ---------- Small vector kit (plain arrays) ---------- */
@@ -962,7 +961,6 @@ export class Fox {
 
         new ResizeObserver(() => this.layout()).observe(this.canvas);
         document.addEventListener('visibilitychange', () => this.toggle());
-        reducedMotion.addEventListener('change', () => { this.toggle(); this.still(); });
         window.addEventListener('pointermove', (e) => {
             if (e.pointerType !== 'touch') this.pointer = { x: e.clientX, y: e.clientY, seen: performance.now() };
         }, { passive: true });
@@ -1058,7 +1056,7 @@ export class Fox {
     }
 
     toggle() {
-        const run = !this.lost && !this.paused && !this.tired && !document.hidden && !reducedMotion.matches && [...this.visible.values()].some((v) => v > 0);
+        const run = !this.lost && !this.paused && !this.tired && !document.hidden && [...this.visible.values()].some((v) => v > 0);
         if (run === this.running) return;
         this.running = run;
         if (run) {
@@ -1154,7 +1152,7 @@ export class Fox {
         const p = { ...place, x: place.x + g.x, y: place.y + g.y, s: place.s + g.s };
         const box = this.stage.getBoundingClientRect();
         this.time += dt;
-        this.born = reducedMotion.matches || this.paused || this.tired ? 1 : Math.min(1, this.born + dt / 1.9);
+        this.born = this.paused || this.tired ? 1 : Math.min(1, this.born + dt / 1.9);
         const intro = easeOut(this.born);
         const t = this.time;
 

@@ -33,7 +33,7 @@ Plain HTML, CSS and JavaScript modules: no framework, no bundler, no request to 
 
 - The glass fox is ray traced in WebGL 2 by `js/fox.js`: refraction, dispersion, shadow and caustics are computed from the logo's own facets.
 - The folding sheet in "How I work" is `js/fold.js`; the glass of the bar and buttons is `js/glass.js`.
-- Everything that moves is paper being folded: `js/motion.js` opens titles line by line, turns corners down, unrolls rows and sends the message off as a paper dart. With animations off, in the footer or in the system, nothing moves and nothing waits.
+- Everything that moves is paper being folded: `js/motion.js` opens titles line by line, turns corners down, unrolls rows and sends the message off as a paper dart. With animations off, in the footer or in the system, nothing travels and nothing waits: menu, theme and language only fade. The switch in the footer wins over the system.
 - Everything works without JavaScript, without WebGL and with reduced motion, with simpler drawings.
 
 | Where | What |

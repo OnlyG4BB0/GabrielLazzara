@@ -13,19 +13,30 @@ export const store = {
     set(key, value) { try { localStorage.setItem(key, value); } catch { /* the choice lasts for this page only */ } },
 };
 
-/* ---------- Motion: the system setting, or the switch in the footer ---------- */
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-export const calm = () => reduced.matches || root.dataset.motion === 'off';
-export const onMotion = (fn) => {
-    reduced.addEventListener('change', fn);
-    addEventListener('site:motion', fn);
-};
-export function setMotion(on) {
+/* ---------- Motion: what the system asks for, unless the switch in the footer says otherwise ----------
+   The first answer is given in the <head>, before anything is drawn. */
+export const calm = () => root.dataset.motion === 'off';
+export const onMotion = (fn) => addEventListener('site:motion', fn);
+function move(on) {
     if (on) delete root.dataset.motion;
     else root.dataset.motion = 'off';
-    store.set('portfolio_motion', on ? 'on' : 'off');
     dispatchEvent(new Event('site:motion'));
 }
+export function setMotion(on) {
+    store.set('portfolio_motion', on ? 'on' : 'off');
+    move(on);
+}
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => { if (!store.get('portfolio_motion')) move(!e.matches); });
+
+/** The page as it was gives way to the new one: `frames` tell how. Without support it just changes. */
+export async function turnPage(change, frames, options) {
+    if (!document.startViewTransition) { await change(); return; }
+    const turn = document.startViewTransition(change);
+    turn.ready.then(() => root.animate(frames, { ...options, pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    await turn.updateCallbackDone;
+}
+/** With less motion nothing travels, but a change is still seen happening. */
+export const fade = (change) => turnPage(change, { opacity: [0, 1] }, { duration: 280, easing: 'ease' });
 
 /* ---------- Theme: the new one spreads from the button, like a turned page ---------- */
 const barColour = () => {
@@ -54,20 +65,15 @@ export function theme(onChange = () => {}) {
             paint(root.dataset.theme === 'light' ? 'dark' : 'light');
             store.set('portfolio_theme', root.dataset.theme);
         };
-        if (!document.startViewTransition || calm()) {
-            apply();
+        if (calm()) {
+            fade(apply);
             return;
         }
         const r = btn.getBoundingClientRect();
         const x = r.left + r.width / 2;
         const y = r.top + r.height / 2;
         const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-        document.startViewTransition(apply).ready.then(() => {
-            root.animate(
-                { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
-                { duration: 700, easing: 'cubic-bezier(.65, 0, .35, 1)', pseudoElement: '::view-transition-new(root)' },
-            );
-        }).catch(() => {});
+        turnPage(apply, { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 700, easing: 'cubic-bezier(.65, 0, .35, 1)' });
     });
 }
 

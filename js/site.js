@@ -1,7 +1,7 @@
 /* ==========================================================================
    The home page. Everything here enriches HTML that already works without it.
    ========================================================================== */
-import { $, $$, calm, consent, glass, onMotion, root, setMotion, theme, track } from './base.js';
+import { $, $$, calm, consent, fade, glass, onMotion, root, setMotion, theme, track } from './base.js';
 import { pageUrl, prefetch, switchTo } from './lang-rewrite.js';
 import { growFrom, mountMotion, scribble, sendOff, settle } from './motion.js';
 
@@ -46,14 +46,21 @@ async function speak(lang, push = true) {
     if (speaking) return;
     speaking = true;
     settle(); // no title may be in pieces while its words change
-    const done = await switchTo(lang, {
-        animate: !calm(),
-        push,
-        onSwap() {
-            ui = readStrings();
-            dispatchEvent(new Event('site:lang'));
-        },
-    });
+    let done = false;
+    const change = async () => {
+        done = await switchTo(lang, {
+            animate: !calm(),
+            push,
+            onSwap() {
+                ui = readStrings();
+                dispatchEvent(new Event('site:lang'));
+            },
+        });
+    };
+    if (calm()) {
+        await prefetch(lang); // the old page stands still during the change, so the new words must be here already
+        await fade(change);
+    } else await change();
     speaking = false;
     if (!done) {
         location.href = pageUrl(lang) + location.hash;
@@ -654,7 +661,6 @@ function motionChanged() {
     if (fold) fold.refresh();
     scrolled();
 }
-motionBtn.hidden = matchMedia('(prefers-reduced-motion: reduce)').matches;
 motionBtn.addEventListener('click', () => setMotion(root.dataset.motion === 'off'));
 onMotion(motionChanged);
 
