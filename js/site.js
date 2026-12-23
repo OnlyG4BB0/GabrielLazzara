@@ -186,7 +186,8 @@ onScroll.push((vh) => {
     const ear = $('.ear', stack).offsetHeight;
     sheets.slice(0, -1).forEach((sheet, i) => {
         const [lid, above] = [tops[i + 1], tops[i + 2]];
-        const cover = clamp((vh - lid) / vh).toFixed(3);
+        const height = sheet.offsetHeight;
+        const cover = clamp((tops[i] + height - lid) / Math.min(vh, height)).toFixed(3);
         // Through the cut corner of the sheet above one could still see it
         const under = above <= 0 && (lid + ear <= 0 || tops[i] >= lid);
         const state = `${cover} ${under} ${roomy.matches}`;
