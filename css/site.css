@@ -779,6 +779,27 @@ html:not(.js) .hero .fox-stage,
 .ta-phone img { height: 100%; object-fit: cover; object-position: top; }
 .ta-phone { left: var(--gutter); bottom: -3.5rem; width: clamp(9rem, 15.5vw, 16rem); border-color: #24103a; background: #24103a; box-shadow: 0 34px 60px -20px rgba(110, 30, 80, 0.55); }
 
+/* Two demo sites, two halves: each one on the paper of its own shop window */
+.sheet-demos { --s-bg: #ecd3ab; --s-ink: #4a1d10; --s-ink-2: #6b3422; --s-accent: #b83c28; --s-flap: #d35439; min-height: var(--screen); background: linear-gradient(90deg, #ecd3ab 50%, #d9ff3d 50%); }
+.demos-title { padding: calc(var(--nav-clear) + clamp(0.75rem, 2svh, 1.5rem)) var(--gutter) clamp(1rem, 2.4svh, 1.6rem); background: #fff6e8; }
+.sheet .demos-title h3 { font-size: clamp(1.5rem, 2.6vw, 2.6rem); }
+.demos { flex: 1; display: grid; grid-template-columns: 1fr 1fr; }
+.demo { display: flex; flex-direction: column; min-width: 0; background: var(--s-bg); color: var(--s-ink); }
+.demo-bobert { --s-bg: #d9ff3d; --s-ink: #111; --s-ink-2: #2c3310; --s-accent: #111; }
+.demo .clip { flex: 1 1 auto; min-height: min(25vw, var(--screen) * 0.4); background: var(--s-bg); }
+.demo .clip img,
+.demo .clip video { position: absolute; inset: 0; object-position: 50% 0; }
+.demo-copy { padding: clamp(1.25rem, 3svh, 2rem) var(--gutter) clamp(1.75rem, 4.5svh, 3rem); }
+.demo-copy h4 { font: 850 clamp(2rem, 4vw, 4rem)/0.96 var(--font-wide); letter-spacing: -0.035em; width: max-content; max-width: 100%; }
+.demo-copy > p { margin-top: 0.6rem; max-width: 54ch; color: var(--s-ink-2); }
+.demo-copy > .sheet-tech { margin-top: 0.5rem; }
+.demo-copy > .demo-state { margin-top: 0.7rem; font-weight: 650; color: var(--s-ink); }
+@media (min-width: 1021px) {
+    /* Both windows end on the same line, whatever the length of the words below */
+    .demos { grid-template-rows: 1fr auto; }
+    .demo { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+}
+
 /* The two games share one sheet, edge to edge */
 /* The games run from edge to edge, and their title starts where they do */
 .games-title .wrap { width: calc(100% - 2 * var(--gutter)); }
@@ -934,6 +955,10 @@ html:not(.js) .hero .fox-stage,
     .sheet-ta .sheet-in { padding-top: 2rem; }
     .sheet-ta .sheet-in::before { content: ""; position: absolute; inset: 0 calc(var(--gutter) * -1); z-index: -1; background: #fffaf6; box-shadow: 0 -8px 20px -12px rgba(110, 30, 80, 0.4); }
     .sheet-ta .sheet-copy { grid-column: auto; }
+    .sheet-demos { min-height: 0; background: var(--s-bg); }
+    .demos { grid-template-columns: 1fr; }
+    .demo .clip { flex: none; min-height: 0; aspect-ratio: 16 / 10; }
+    .demo-copy { padding-block: 1.5rem 2.75rem; }
     .games { grid-template-columns: 1fr; }
     .game,
     .sheet-games { min-height: 0; }

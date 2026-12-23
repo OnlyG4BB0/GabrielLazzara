@@ -13,7 +13,15 @@ I design and build websites, landing pages and web apps for businesses and profe
 - **[TeaAmo Palermo](https://onlyg4bb0.github.io/teaamo-palermo/)**: a redesign project, not client work, for a bubble tea and smash burger place, with a menu of 3D models you can turn and take apart. React, TypeScript, Three.js.
 - **[BLOCKSTRIKE](https://onlyg4bb0.github.io/blockstrike/)**: first-person shooter made of blocks, with bots, online matches and a map editor. TypeScript, Three.js.
 - **[Only Ball](https://onlyg4bb0.github.io/onlyball/)**: a ball, a thousand metres to climb, six modes, online rooms for four. Three.js, Cannon.js, WebRTC.
+- **[Botanical](https://onlyg4bb0.github.io/botanical-point-lines/)**: thirteen flowers and a bouquet drawn with thousands of strokes. Three.js, GLSL.
 - **[Liquid Cube](https://onlyg4bb0.github.io/LiquidCube/)**, **[ColorBlast](https://onlyg4bb0.github.io/ColorBlast/)**, **[Weatherflow](https://onlyg4bb0.github.io/WeatherFlow/)**.
+
+## Demo sites, not published yet
+
+Their footage is on the home page.
+
+- **Giò bags**: an invented bag shop in clay, stop-motion style, with catalogue, cart, orders and admin panel. Payments are simulated. React, TypeScript, Express, SQLite.
+- **Bobertbot**: a personal chatbot project that looks at photos and videos and prepares PDF and Word documents. Answers by Google Gemini. React, Three.js, Fastify, PostgreSQL.
 
 ## Open source and tools
 

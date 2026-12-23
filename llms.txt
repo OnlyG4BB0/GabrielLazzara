@@ -21,9 +21,15 @@ There is no fixed price list: every quote is made to measure and free of charge.
 - [TeaAmo Palermo](https://onlyg4bb0.github.io/teaamo-palermo/): a redesign project, not client work, for a bubble tea and smash burger place, with a 3D menu. React, TypeScript, Three.js
 - [BLOCKSTRIKE](https://onlyg4bb0.github.io/blockstrike/): first-person shooter with bots and online matches. TypeScript, Three.js
 - [Only Ball](https://onlyg4bb0.github.io/onlyball/): climb a thousand metres with a ball, alone or in online rooms of four. Three.js, Cannon.js, WebRTC
+- [Botanical](https://onlyg4bb0.github.io/botanical-point-lines/): thirteen flowers and a bouquet drawn with thousands of strokes. Three.js, GLSL
 - [Liquid Cube](https://onlyg4bb0.github.io/LiquidCube/): Rubik's cube in glass. Three.js
 - [ColorBlast](https://onlyg4bb0.github.io/ColorBlast/): sixty seconds of reflexes. JavaScript
 - [Weatherflow](https://onlyg4bb0.github.io/WeatherFlow/): weather by city. JavaScript, OpenWeatherMap
+
+## Demo sites, not published yet
+
+- Giò bags: an invented bag shop in clay, stop-motion style, with catalogue, cart, orders and admin panel. Payments are simulated. React, TypeScript, Express, SQLite. Footage on the home page
+- Bobertbot: a personal chatbot project that looks at photos and videos and prepares PDF and Word documents, answers by Google Gemini. React, Three.js, Fastify, PostgreSQL. Footage on the home page
 
 ## Open source and tools
 

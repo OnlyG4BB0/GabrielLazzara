@@ -48,6 +48,15 @@
   "rb_alt": { "it": "La pagina iniziale di Rent Boat Mondello: il gommone, il titolo «Vivi il mare con Rent Boat Mondello», tariffe ed escursioni", "en": "The Rent Boat Mondello home page: the dinghy, the headline, rates and trips" },
   "rb_alt_m": { "it": "Lo stesso sito visto dal telefono", "en": "The same site on a phone" },
 
+  "demos_title": { "it": "Due siti dimostrativi, costruiti per intero", "en": "Two demo sites, built all the way through" },
+  "gb_desc": { "it": "Un negozio di borse in plastilina che si muove a scatti, come un film in stop-motion. Su ogni borsa il cliente fa ricamare la sua frase. Dietro ci sono catalogo con filtri, carrello, ordini e un pannello con incassi e scorte.", "en": "A clay-style bag shop that moves in little jumps, like a stop-motion film. On every bag the customer has their own words embroidered. Behind it: a catalogue with filters, cart, orders and a panel with sales and stock." },
+  "gb_tech": { "it": "React, TypeScript, Express, SQLite", "en": "React, TypeScript, Express, SQLite" },
+  "gb_state": { "it": "Negozio inventato, pagamenti simulati. Non è ancora online.", "en": "An invented shop with simulated payments. Not online yet." },
+  "gb_alt": { "it": "Giò bags: la borsa in plastilina appesa al filo, accanto al titolo «Borse cucite a mano, una toppa alla volta»", "en": "Giò bags: a clay bag hanging from a thread, next to the headline about hand-sewn bags" },
+  "bb_desc": { "it": "Un chatbot con un carattere suo, e un sito che gli somiglia. Guarda foto e video, prepara documenti PDF e Word, si ricorda di te. Le risposte arrivano da Gemini, il modello di Google.", "en": "A chatbot with a character of its own, and a website that takes after it. It looks at photos and videos, prepares PDF and Word documents, and remembers you. The answers come from Gemini, Google’s model." },
+  "bb_tech": { "it": "React, Three.js, Fastify, PostgreSQL", "en": "React, Three.js, Fastify, PostgreSQL" },
+  "bb_state": { "it": "Progetto personale. Non è ancora online.", "en": "A personal project. Not online yet." },
+  "bb_alt": { "it": "Bobertbot: un robot quadrato giallo acido accanto al titolo «Un chatbot che va sul serio»", "en": "Bobertbot: a square, acid-yellow robot next to the headline “Un chatbot che va sul serio”" },
   "ta_sub": { "it": "Bubble tea e smash burger a Palermo. Progetto di redesign, non un lavoro per un cliente.", "en": "Bubble tea and smash burgers in Palermo. A redesign project, not client work." },
   "ta_desc": {
     "it": "Il menu si guarda girandolo con un dito: ogni bicchiere è un modello 3D da ruotare, scuotere e aprire strato per strato. Attorno, quello che serve sapere prima di ordinare: orari, allergeni, consegna a domicilio.",
@@ -113,6 +122,7 @@
   "gta_alt": { "it": "GTA San Andreas con le mod installate: una strada assolata tra le palme", "en": "GTA San Andreas with the mods installed: a sunny street lined with palm trees" },
 
   "more_title": { "it": "E ancora", "en": "And more" },
+  "bo_desc": { "it": "Tredici fiori e un bouquet, disegnati con migliaia di trattini: si scompongono e diventano il fiore dopo.", "en": "Thirteen flowers and a bouquet, drawn with thousands of tiny strokes: they come apart and turn into the next one." },
   "lc_desc": { "it": "Il cubo di Rubik, in vetro: trascini per girare gli strati, con cronometro e suoni.", "en": "Rubik’s cube, in glass: drag to turn the layers, with a timer and sounds." },
   "cb_desc": { "it": "Sessanta secondi di riflessi: colpisci i bersagli e tieni viva la combo.", "en": "Sixty seconds of reflexes: hit the targets and keep the combo alive." },
   "lt_desc": { "it": "La barra delle applicazioni di Windows, in vetro liquido.", "en": "The Windows taskbar, in liquid glass." },

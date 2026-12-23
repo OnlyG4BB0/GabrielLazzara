@@ -212,9 +212,9 @@ const note = lay([
     { transform: 'translate(0.1rem, 0) rotate(0.9deg)', offset: 0.83, easing: 'ease-in-out' },
 ], { duration: 1300, easing: 'linear' });
 
-/** Two games, two halves: one comes down, the other comes up. */
+/** Two works side by side, two halves: one comes down, the other comes up. */
 const half = (el, delay) => {
-    const down = el.closest('.game').matches(':first-child');
+    const down = el.parentElement.matches(':first-child');
     play(el, [{ clipPath: down ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { delay, duration: 1200, easing: FOLD });
     $$('img, video', el).forEach((m) => play(m, [{ transform: 'scale(1.25)' }, { transform: 'none' }], { delay, duration: 1900 }));
 };
@@ -323,9 +323,9 @@ const foot = (el, delay) => [...el.children].forEach((c, i) => rise(c, delay + i
 
 /* ---------- Who arrives how ---------- */
 const PARTS = [
-    [openTitle, '.works-head h2, .sheet h3, .services-head h2, .always h3, .process-head h2, .about-copy h2, .faq h2'],
+    [openTitle, '.works-head h2, .sheet h3, .demo h4, .services-head h2, .always h3, .process-head h2, .about-copy h2, .faq h2'],
     [standUp, '.contact h2'],
-    [rise, '.lead, .sheet-copy > p, .films, .reel-caption, .about-copy > p, .game-copy > p, .contact-lead, .preview-title, .direct, .topics, .agree, .note'],
+    [rise, '.lead, .sheet-copy > p, .films, .reel-caption, .about-copy > p, .game-copy > p, .demo-copy > p:not(.sheet-tech), .contact-lead, .preview-title, .direct, .topics, .agree, .note'],
     [foot, '.footer .wrap'],
     [mark, '.folds li'],
     [line, '.more li'],
@@ -336,7 +336,7 @@ const PARTS = [
     [boatScreen, '.screen'],
     [phone, '.phone'],
     [panel, '.gta-panel'],
-    [half, '.game .clip'],
+    [half, '.game .clip, .demo .clip'],
     [projector, '.reel-main'],
     [film, '.reel-strip'],
     [block, '.game:first-child h4'],

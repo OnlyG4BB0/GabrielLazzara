@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://onlyg4bb0.github.io/GabrielLazzara/"
 PAGE_URL = {"it": BASE, "en": BASE + "en/"}
-UPDATED = "2026-12-22"
+UPDATED = "2026-12-23"
 OG_IMAGE = {"it": BASE + "assets/og-image.jpg", "en": BASE + "assets/og-image-en.jpg"}
 EMAIL = "gabrielelazzara67@gmail.com"
 SAME_AS = [
@@ -81,16 +81,21 @@ PAGES = "https://onlyg4bb0.github.io/"
 FREE = {"offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
 # Google wants ratings on a SoftwareApplication or WebApplication. There are none here, so a tool is a CreativeWork
 TOOL = {"isAccessibleForFree": True}
+# Built but not published: their address is the sheet that shows them
+UNSEEN = {"creativeWorkStatus": "Not published yet"}
 GAME = {**FREE, "applicationCategory": "GameApplication", "operatingSystem": "Web browser", "gamePlatform": "Web browser"}
 
 # name, url, text key, image, schema.org type, extra properties
 PROJECTS = [
     ("Rent Boat Mondello", "https://rentboatmondello.it", "rb_desc", "assets/work/rent-boat.jpg", "WebSite", {}),
+    ("Giò bags", BASE + "#demos", "gb_desc", "assets/work/gio-bags.jpg", "CreativeWork", UNSEEN),
+    ("Bobertbot", BASE + "#demos", "bb_desc", "assets/work/bobertbot.jpg", "CreativeWork", UNSEEN),
     ("TeaAmo Palermo", PAGES + "teaamo-palermo/", "ta_desc", "assets/work/teaamo.jpg", "WebSite", {}),
     ("BLOCKSTRIKE", PAGES + "blockstrike/", "bs_desc", "assets/work/blockstrike.jpg", "VideoGame", GAME),
     ("Only Ball", PAGES + "onlyball/", "ob_desc", "assets/work/onlyball.jpg", "VideoGame", GAME),
     ("Video 3D Studio", GH + "video-3d-studio", "v3_desc", "assets/projects/video-3d-studio/cover.jpg", "SoftwareSourceCode", {"codeRepository": GH + "video-3d-studio", "license": "https://opensource.org/license/mit"}),
     ("GTA San Andreas Ultimate Edition", PAGES + "gta-san-andreas-ultimate-edition/", "gta_desc", "assets/projects/gta-sa-ultimate-edition.jpg", "CreativeWork", TOOL),
+    ("Botanical", PAGES + "botanical-point-lines/", "bo_desc", "assets/work/botanical.jpg", "CreativeWork", TOOL),
     ("Liquid Cube", PAGES + "LiquidCube/", "lc_desc", "assets/work/liquid-cube.jpg", "VideoGame", GAME),
     ("ColorBlast", PAGES + "ColorBlast/", "cb_desc", "assets/work/colorblast.jpg", "VideoGame", GAME),
     ("Weatherflow", PAGES + "WeatherFlow/", "wf_desc", "assets/work/weatherflow.jpg", "CreativeWork", TOOL),
@@ -195,7 +200,7 @@ def json_ld(lang, t):
 
     def project(i, entry):
         name, url, key, image, kind, extra = entry
-        what = [t[k] for k in (key.replace("_desc", "_sub"), key) if k in t]
+        what = [t[k] for k in (key.replace("_desc", "_sub"), key.replace("_desc", "_state"), key) if k in t]
         item = {"@type": kind, "name": name, "url": url, "description": plain(" ".join(what)), "author": {"@id": BASE + "#person"}, **extra}
         if image:
             item["image"] = BASE + image
