@@ -170,15 +170,26 @@ const measure = new ResizeObserver(() => {
 });
 sheets.forEach((s) => measure.observe(s));
 
+const roomy = matchMedia('(min-width: 1021px) and (hover: hover)'); // phones only get what costs them no drawing
+const shades = sheets.map((sheet) => $('.sheet-shade', sheet));
 const covered = sheets.map(() => '');
 onScroll.push((vh) => {
-    const tops = sheets.map((sheet) => sheet.getBoundingClientRect().top);
-    sheets.forEach((sheet, i) => {
-        if (i === sheets.length - 1) return;
-        const cover = (clamp((vh - tops[i + 1]) / vh) * 0.6).toFixed(3);
-        if (cover === covered[i]) return;
-        covered[i] = cover;
-        sheet.style.setProperty('--cover', cover);
+    const from = stack.getBoundingClientRect().top;
+    const tops = sheets.map((sheet) => from + sheet.offsetTop); // where they lie, whatever their size at the moment
+    const ear = $('.ear', stack).offsetHeight;
+    sheets.slice(0, -1).forEach((sheet, i) => {
+        const [lid, above] = [tops[i + 1], tops[i + 2]];
+        const cover = clamp((vh - lid) / vh).toFixed(3);
+        // Through the cut corner of the sheet above one could still see it
+        const under = above <= 0 && (lid + ear <= 0 || tops[i] >= lid);
+        const state = `${cover} ${under} ${roomy.matches}`;
+        if (state === covered[i]) return;
+        covered[i] = state;
+        if (shades[i]) shades[i].style.opacity = (cover * 0.6).toFixed(3);
+        if (roomy.matches) sheet.style.setProperty('--sink', cover);
+        else sheet.style.removeProperty('--sink');
+        sheet.classList.toggle('is-covered', lid <= 0);
+        sheet.classList.toggle('is-under', under);
     });
 });
 
@@ -199,7 +210,7 @@ onScroll.push((vh) => {
 const street = $('.gta-back');
 onScroll.push((vh) => {
     const { top, height } = street.getBoundingClientRect();
-    if (top > vh || top < -height || calm()) return;
+    if (!roomy.matches || top > vh || top < -height || calm()) return;
     street.style.setProperty('--far', clamp((vh - top) / (vh + height)).toFixed(3));
 });
 
