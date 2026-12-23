@@ -11,11 +11,6 @@ let ui = readStrings();
 let fox = null;
 let fold = null;
 
-// Old links to ?lang=en
-if (new URLSearchParams(location.search).get('lang') === 'en' && root.dataset.lang === 'it') {
-    location.replace(pageUrl('en') + location.hash);
-}
-
 /* ---------- One scroll loop for the whole page ---------- */
 const onScroll = [];
 let queued = false;

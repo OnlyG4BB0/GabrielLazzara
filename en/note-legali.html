@@ -13,9 +13,12 @@
     <link rel="alternate" hreflang="en" href="https://onlyg4bb0.github.io/GabrielLazzara/en/note-legali.html">
     <link rel="alternate" hreflang="x-default" href="https://onlyg4bb0.github.io/GabrielLazzara/note-legali.html">
     <link rel="icon" type="image/png" sizes="48x48" href="https://onlyg4bb0.github.io/GabrielLazzara/favicon-48.png">
-    <script type="importmap">{"imports":{"../js/base.js":"../js/base.js?v=a58ae253","../js/fold.js":"../js/fold.js?v=57acf63a","../js/fox.js":"../js/fox.js?v=74f0cd88","../js/glass.js":"../js/glass.js?v=7059458a","../js/lang-rewrite.js":"../js/lang-rewrite.js?v=86493d4e","../js/legal.js":"../js/legal.js?v=d3793c24","../js/motion.js":"../js/motion.js?v=0df1ee45","../js/site.js":"../js/site.js?v=62d23e9e"}}</script>
+    <script type="importmap">{"imports":{"../js/base.js":"../js/base.js?v=a58ae253","../js/fold.js":"../js/fold.js?v=57acf63a","../js/fox.js":"../js/fox.js?v=74f0cd88","../js/glass.js":"../js/glass.js?v=7059458a","../js/lang-rewrite.js":"../js/lang-rewrite.js?v=86493d4e","../js/legal.js":"../js/legal.js?v=d3793c24","../js/motion.js":"../js/motion.js?v=0df1ee45","../js/site.js":"../js/site.js?v=f8517cc5"}}</script>
     <script>
         (function (root) {
+            // The old site had its languages at ?lang=it and ?lang=en, and Google still sends people there
+            var old = /[?&]lang=(it|en)\b/.exec(location.search), home = location.pathname.replace(/(en\/)?(index\.html)?$/, '');
+            if (old && home.slice(-1) === '/') location.replace(home + (old[1] === 'en' ? 'en/' : '') + location.hash);
             var saved = {};
             try { saved = { theme: localStorage.getItem('portfolio_theme'), motion: localStorage.getItem('portfolio_motion') }; } catch (e) { /* blocked storage */ }
             root.classList.add('js');
